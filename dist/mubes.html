@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172554">
+  <meta name="description" content="Editor twibbon MUBES HIMASTI 2026 — unggah foto, kustomisasi teks nama, atur posisi, dan unduh hasil HD.">
+  <title>Editor MUBES HIMASTI 2026 — Twibbon Kita</title>
+  <style>
+    :root{
+      --ink:#14213d;--muted:#667085;--blue:#673ab7;--violet:#7c3aed;--gold:#fff200;--paper:#fffdf8;--line:#e7e0f2;
+      --panel:rgba(255,255,255,.9);--chip:#fff;
+      --page-bg:radial-gradient(circle at 8% 8%,rgba(107,52,196,.22) 0,transparent 29%),radial-gradient(circle at 91% 86%,rgba(255,226,0,.13) 0,transparent 31%),linear-gradient(135deg,#f9f7ff 0%,#fffef4 48%,#f4efff 100%);
+      --shadow:0 28px 70px rgba(37,13,70,.14);
+    }
+    html[data-theme="dark"]{
+      --ink:#f8f5ff;--muted:#bcb3cf;--paper:#07030e;--line:#352944;--panel:rgba(15,8,27,.92);--chip:#160d25;
+      --page-bg:radial-gradient(circle at 8% 8%,rgba(119,45,207,.35) 0,transparent 29%),radial-gradient(circle at 91% 86%,rgba(255,238,0,.12) 0,transparent 26%),linear-gradient(135deg,#05020a 0%,#11071e 48%,#06030c 100%);
+      --shadow:0 28px 75px rgba(0,0,0,.48);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      position:relative;
+      isolation:isolate;
+      margin:0;
+      color:var(--ink);
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+      background:var(--page-bg);
+      background-attachment:fixed;
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+    button,input,select{font:inherit}
+    button{cursor:pointer}
+    .shell{
+      width:min(1240px,calc(100% - 32px));
+      margin:auto;
+    }
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:22px 0;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight:900;
+      letter-spacing:-.04em;
+      font-size:1.1rem;
+      text-decoration:none;
+      color:var(--ink);
+    }
+    .mark{
+      display:grid;
+      place-items:center;
+      width:38px;
+      height:38px;
+      color:#160922;
+      border-radius:13px;
+      background:linear-gradient(135deg,#fff200,#a980ff);
+      box-shadow:0 8px 22px rgba(124,58,237,.3);
+    }
+    .top-actions{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .btn-action{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:9px 14px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      background:var(--panel);
+      color:var(--ink);
+      font-size:.78rem;
+      font-weight:800;
+      text-decoration:none;
+      box-shadow:0 6px 18px rgba(55,20,90,.12);
+      transition:transform .2s;
+    }
+    .btn-action:hover{transform:translateY(-2px)}
+
+    /* 2-Column Desktop Layout */
+    .editor-layout{
+      display:grid;
+      grid-template-columns:minmax(0,1.05fr) minmax(380px,.95fr);
+      gap:36px;
+      align-items:start;
+      padding:10px 0 60px;
+    }
+    .preview-pane{
+      position:sticky;
+      top:20px;
+    }
+    .studio{
+      position:relative;
+      background:var(--panel);
+      border:1px solid var(--line);
+      box-shadow:var(--shadow);
+      border-radius:32px;
+      padding:20px;
+      backdrop-filter:blur(14px);
+    }
+    .canvas-wrap{
+      position:relative;
+      overflow:hidden;
+      border-radius:22px;
+      background:#080511;
+      aspect-ratio:1;
+      touch-action:none;
+      user-select:none;
+    }
+    .canvas-wrap canvas{
+      display:block;
+      width:100%;
+      height:100%;
+      cursor:grab;
+    }
+    .canvas-wrap canvas.dragging{cursor:grabbing}
+    .empty-state{
+      position:absolute;
+      inset:0;
+      display:grid;
+      place-items:center;
+      text-align:center;
+      padding:24px;
+      color:white;
+      background:rgba(5,3,18,.65);
+      border:1px dashed rgba(203,143,255,.6);
+      backdrop-filter:blur(4px);
+      pointer-events:none;
+      transition:opacity .3s;
+    }
+    .empty-state.hidden{opacity:0;pointer-events:none}
+    .empty-icon{
+      width:64px;
+      height:64px;
+      display:grid;
+      place-items:center;
+      margin:auto auto 12px;
+      border-radius:20px;
+      background:rgba(255,255,255,.92);
+      color:#7c3aed;
+      box-shadow:0 0 30px rgba(172,92,255,.45);
+    }
+
+    /* Control Pane */
+    .controls-pane{
+      background:var(--panel);
+      border:1px solid var(--line);
+      border-radius:32px;
+      padding:28px;
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(14px);
+    }
+    .section-title{
+      font-size:.9rem;
+      font-weight:850;
+      letter-spacing:.05em;
+      text-transform:uppercase;
+      color:var(--violet);
+      margin:0 0 14px;
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+    .control-group{
+      margin-bottom:22px;
+      padding-bottom:20px;
+      border-bottom:1px solid var(--line);
+    }
+    .control-group:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none}
+    
+    .upload{
+      position:relative;
+      width:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:9px;
+      border:0;
+      border-radius:16px;
+      padding:15px 18px;
+      background:linear-gradient(115deg,#190c35,#6d28d9);
+      color:white;
+      font-weight:850;
+      font-size:.95rem;
+      box-shadow:0 10px 25px rgba(77,26,169,.28);
+      transition:.2s transform,.2s background;
+    }
+    .upload:hover{transform:translateY(-1px);background:linear-gradient(115deg,#25104d,#7c3aed)}
+    .upload input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+
+    .sliders-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:16px;
+    }
+    .field{margin-bottom:12px}
+    .field:last-child{margin-bottom:0}
+    .field label{display:flex;justify-content:space-between;color:var(--muted);font-size:.78rem;font-weight:750;margin-bottom:6px}
+    .field output{color:var(--ink);font-weight:800}
+    input[type=range]{width:100%;accent-color:#7c3aed}
+
+    .text-controls{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:12px;
+    }
+    .text-input-wrap input[type=text], .text-input-wrap select{
+      width:100%;
+      padding:12px 14px;
+      border:1px solid var(--line);
+      border-radius:12px;
+      background:var(--chip);
+      color:var(--ink);
+      font-size:.9rem;
+      outline:none;
+      transition:border-color .2s,box-shadow .2s;
+    }
+    .text-input-wrap input[type=text]:focus, .text-input-wrap select:focus{
+      border-color:#9b6cff;
+      box-shadow:0 0 0 3px rgba(155,108,255,.2);
+    }
+    .text-row{
+      display:grid;
+      grid-template-columns:1fr auto;
+      gap:12px;
+      align-items:center;
+    }
+    .color-picker-wrap{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      padding:6px 12px;
+      border:1px solid var(--line);
+      border-radius:12px;
+      background:var(--chip);
+      font-size:.8rem;
+      font-weight:700;
+      color:var(--muted);
+    }
+    input[type=color]{
+      width:28px;
+      height:28px;
+      border:0;
+      border-radius:50%;
+      background:none;
+      cursor:pointer;
+    }
+
+    .actions-grid{
+      display:grid;
+      grid-template-columns:auto 1fr;
+      gap:12px;
+      margin-top:20px;
+    }
+    .ghost-btn, .download-btn{
+      border:0;
+      border-radius:15px;
+      padding:14px 18px;
+      font-weight:850;
+      font-size:.95rem;
+    }
+    .ghost-btn{
+      background:var(--chip);
+      border:1px solid var(--line);
+      color:var(--ink);
+    }
+    .download-btn{
+      background:linear-gradient(115deg,#5b21b6,#a21caf);
+      color:#fff;
+      box-shadow:0 10px 25px rgba(91,33,182,.3);
+    }
+    button:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+    .tip{
+      text-align:center;
+      color:var(--muted);
+      font-size:.78rem;
+      margin:12px 0 0;
+      line-height:1.4;
+    }
+
+    .toast{
+      position:fixed;
+      left:50%;
+      bottom:24px;
+      z-index:30;
+      transform:translate(-50%,120px);
+      padding:12px 20px;
+      border-radius:14px;
+      background:#14213d;
+      color:white;
+      font-size:.86rem;
+      font-weight:750;
+      box-shadow:0 12px 30px rgba(0,0,0,.25);
+      transition:.3s transform;
+    }
+    .toast.show{transform:translate(-50%,0)}
+
+    @media(max-width:960px){
+      .editor-layout{grid-template-columns:1fr;gap:24px}
+      .preview-pane{position:relative;top:0;max-width:540px;margin:auto;width:100%}
+      .controls-pane{max-width:540px;margin:auto;width:100%}
+    }
+    @media(max-width:520px){
+      .shell{width:min(100% - 16px,1240px)}
+      .studio,.controls-pane{padding:14px;border-radius:24px}
+      .sliders-grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="index.html">
+        <span class="mark">M</span>
+        <span>MUBES HIMASTI Editor</span>
+      </a>
+      <div class="top-actions">
+        <a class="btn-action" href="index.html">← Ganti Desain</a>
+        <button class="btn-action" id="themeToggle" aria-label="Ganti tema">
+          <span id="themeIcon">☀️</span>
+          <span id="themeLabel">Terang</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="editor-layout">
+      <!-- Left Column: Canvas Preview -->
+      <section class="preview-pane">
+        <div class="studio">
+          <div class="canvas-wrap" id="canvasWrap">
+            <canvas id="canvas" width="1080" height="1080" aria-label="Pratinjau twibbon MUBES HIMASTI 2026"></canvas>
+            <div class="empty-state" id="emptyState">
+              <div>
+                <div class="empty-icon">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none"><path d="M4 16.5V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10.5" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="9" r="2" stroke="currentColor" stroke-width="1.8"/><path d="m4 15 4-4 4 4 2-2 6 6H4v-4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                </div>
+                <strong>Foto kamu akan tampil di sini</strong>
+                <span style="font-size:.82rem;color:#d9c7ef;margin-top:6px;display:block">Format JPG, PNG, atau WebP</span>
+              </div>
+            </div>
+          </div>
+          <p class="tip">💡 Tips: Geser foto atau teks langsung pada area canvas untuk mengatur posisinya.</p>
+        </div>
+      </section>
+
+      <!-- Right Column: Controls & Text Editor -->
+      <section class="controls-pane" aria-label="Panel Kontrol Editor MUBES">
+        <div class="control-group">
+          <div class="section-title">📁 1. Unggah Foto</div>
+          <label class="upload">
+            ＋ Pilih foto dari perangkat
+            <input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp">
+          </label>
+        </div>
+
+        <div class="control-group">
+          <div class="section-title">✏️ 2. Kustomisasi Teks / Nama</div>
+          <div class="text-controls">
+            <div class="text-input-wrap">
+              <input id="customText" type="text" placeholder="Ketik nama atau keterangan di sini..." value="">
+            </div>
+            <div class="text-row">
+              <div class="text-input-wrap">
+                <label for="fontFamily" style="font-size:.74rem;color:var(--muted);font-weight:750;display:block;margin-bottom:4px">Gaya Font</label>
+                <select id="fontFamily">
+                  <option value="Inter, system-ui, sans-serif">Modern (Inter)</option>
+                  <option value="Arial, sans-serif">Clean (Arial)</option>
+                  <option value="monospace">Console (Monospace)</option>
+                  <option value="Georgia, serif">Classic (Georgia)</option>
+                </select>
+              </div>
+              <div>
+                <label style="font-size:.74rem;color:var(--muted);font-weight:750;display:block;margin-bottom:4px">Warna</label>
+                <div class="color-picker-wrap">
+                  <input id="textColor" type="color" value="#ffffff">
+                  <span id="colorVal">#FFFFFF</span>
+                </div>
+              </div>
+            </div>
+            <div class="field" style="margin-top:4px">
+              <label for="fontSize">Ukuran Teks <output id="fontSizeVal">40px</output></label>
+              <input id="fontSize" type="range" min="24" max="80" value="40">
+            </div>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="section-title">🔍 3. Posisi & Transformasi Foto</div>
+          <div class="sliders-grid">
+            <div class="field">
+              <label for="zoom">Perbesar <output id="zoomValue">100%</output></label>
+              <input id="zoom" type="range" min="100" max="300" value="100">
+            </div>
+            <div class="field">
+              <label for="rotate">Putar <output id="rotateValue">0°</output></label>
+              <input id="rotate" type="range" min="-30" max="30" value="0">
+            </div>
+          </div>
+        </div>
+
+        <div class="actions-grid">
+          <button class="ghost-btn" id="resetBtn" disabled>Atur Ulang</button>
+          <button class="download-btn" id="downloadBtn" disabled>⬇ Unduh Twibbon HD</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const canvas = document.querySelector('#canvas');
+    const ctx = canvas.getContext('2d');
+    const fileInput = document.querySelector('#fileInput');
+    const zoom = document.querySelector('#zoom');
+    const rotate = document.querySelector('#rotate');
+    const zoomValue = document.querySelector('#zoomValue');
+    const rotateValue = document.querySelector('#rotateValue');
+    const resetBtn = document.querySelector('#resetBtn');
+    const downloadBtn = document.querySelector('#downloadBtn');
+    const emptyState = document.querySelector('#emptyState');
+    const toast = document.querySelector('#toast');
+    const themeToggle = document.querySelector('#themeToggle');
+    const themeIcon = document.querySelector('#themeIcon');
+    const themeLabel = document.querySelector('#themeLabel');
+
+    // Text elements
+    const customText = document.querySelector('#customText');
+    const textColor = document.querySelector('#textColor');
+    const colorVal = document.querySelector('#colorVal');
+    const fontSize = document.querySelector('#fontSize');
+    const fontSizeVal = document.querySelector('#fontSizeVal');
+    const fontFamily = document.querySelector('#fontFamily');
+
+    const W = 1080, H = 1080;
+    // Circular center configuration for Mubes frame
+    const CIRCLE = {x: 540, y: 500, r: 340};
+
+    let photo = null, baseScale = 1, scale = 1, angle = 0, x = W / 2, y = CIRCLE.y;
+    
+    // Text custom state & dragging
+    let textState = {
+      text: '',
+      color: '#ffffff',
+      size: 40,
+      font: 'Inter, system-ui, sans-serif',
+      x: W / 2,
+      y: 920,
+      dragging: false
+    };
+
+    let draggingPhoto = false, lastX = 0, lastY = 0, activeDragTarget = null;
+
+    // Load Mubes frame and process to remove checkerboard in center circle
+    const rawFrame = new Image();
+    let frameImg = null;
+
+    rawFrame.onload = () => {
+      const c = document.createElement('canvas');
+      const cx = c.getContext('2d');
+      c.width = rawFrame.naturalWidth;
+      c.height = rawFrame.naturalHeight;
+      cx.drawImage(rawFrame, 0, 0);
+      const imgData = cx.getImageData(0, 0, c.width, c.height);
+      const data = imgData.data;
+      
+      // Make checkerboard in center circle transparent
+      const targetX = c.width / 2, targetY = 500, targetR = 345;
+      for (let py = 0; py < c.height; py++) {
+        for (let px = 0; px < c.width; px++) {
+          const dist = Math.hypot(px - targetX, py - targetY);
+          if (dist < targetR) {
+            const i = (py * c.width + px) * 4;
+            const r = data[i], g = data[i+1], b = data[i+2];
+            // Detect white or light gray checkerboard pixels
+            if (r > 160 && g > 160 && b > 160 && Math.abs(r - g) < 20 && Math.abs(g - b) < 20) {
+              data[i+3] = 0; // transparent
+            }
+          }
+        }
+      }
+      cx.putImageData(imgData, 0, 0);
+      frameImg = new Image();
+      frameImg.onload = drawCover;
+      frameImg.src = c.toDataURL();
+    };
+    rawFrame.src = 'assets/mubes-himasti-2026.png';
+
+    function setTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      const dark = theme === 'dark';
+      themeIcon.textContent = dark ? '☀️' : '🌙';
+      themeLabel.textContent = dark ? 'Terang' : 'Gelap';
+      try { localStorage.setItem('mubes-theme', theme); } catch {}
+    }
+    let savedTheme = 'dark';
+    try { savedTheme = localStorage.getItem('mubes-theme') || 'dark'; } catch {}
+    setTheme(savedTheme);
+    themeToggle.addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
+
+    function drawCover() {
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#08050d';
+      ctx.fillRect(0, 0, W, H);
+
+      // 1. Draw photo clipped to circle
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(CIRCLE.x, CIRCLE.y, CIRCLE.r, 0, Math.PI * 2);
+      ctx.clip();
+
+      if (photo) {
+        ctx.translate(x, y);
+        ctx.rotate(angle * Math.PI / 180);
+        ctx.scale(baseScale * scale, baseScale * scale);
+        ctx.drawImage(photo, -photo.width / 2, -photo.height / 2);
+      } else {
+        const ph = ctx.createLinearGradient(0, CIRCLE.y - CIRCLE.r, 0, CIRCLE.y + CIRCLE.r);
+        ph.addColorStop(0, 'rgba(40,15,72,.7)');
+        ph.addColorStop(1, 'rgba(10,5,20,.9)');
+        ctx.fillStyle = ph;
+        ctx.fillRect(CIRCLE.x - CIRCLE.r, CIRCLE.y - CIRCLE.r, CIRCLE.r * 2, CIRCLE.r * 2);
+      }
+      ctx.restore();
+
+      // 2. Draw processed frame on top
+      if (frameImg && frameImg.complete && frameImg.naturalWidth) {
+        ctx.drawImage(frameImg, 0, 0, W, H);
+      }
+
+      // 3. Draw custom interactive text if present
+      if (textState.text.trim()) {
+        ctx.save();
+        ctx.font = `800 ${textState.size}px ${textState.font}`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.shadowColor = 'rgba(0,0,0,.85)';
+        ctx.shadowBlur = 12;
+        ctx.fillStyle = textState.color;
+        ctx.fillText(textState.text, textState.x, textState.y);
+        ctx.restore();
+      }
+    }
+
+    function resetTransform() {
+      if (!photo) return;
+      baseScale = Math.max((CIRCLE.r * 2) / photo.width, (CIRCLE.r * 2) / photo.height);
+      scale = 1;
+      angle = 0;
+      x = CIRCLE.x;
+      y = CIRCLE.y;
+      zoom.value = 100;
+      rotate.value = 0;
+      textState.x = W / 2;
+      textState.y = 920;
+      syncLabels();
+      drawCover();
+    }
+
+    function syncLabels() {
+      zoomValue.textContent = Math.round(scale * 100) + '%';
+      rotateValue.textContent = angle + '°';
+      fontSizeVal.textContent = textState.size + 'px';
+      colorVal.textContent = textState.color.toUpperCase();
+    }   
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(showToast.t);
+      showToast.t = setTimeout(() => toast.classList.remove('show'), 2400);
+    }
+
+    // Memory optimization: Clean up old photo reference
+    fileInput.addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (file.size > 15 * 1024 * 1024) {
+        showToast('Ukuran foto maksimal 15 MB.');
+        return;
+      }
+      
+      if (photo) {
+        photo.src = '';
+        photo = null;
+      }
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          photo = img;
+          emptyState.classList.add('hidden');
+          resetBtn.disabled = false;
+          downloadBtn.disabled = false;
+          resetTransform();
+          showToast('Foto berhasil dimuat — silakan atur posisinya.');
+        };
+        img.onerror = () => showToast('Foto tidak dapat dibaca. Coba file lain.');
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    zoom.addEventListener('input', () => { scale = Number(zoom.value) / 100; syncLabels(); drawCover(); });
+    rotate.addEventListener('input', () => { angle = Number(rotate.value); syncLabels(); drawCover(); });
+    
+    // Text control listeners
+    customText.addEventListener('input', e => { textState.text = e.target.value; drawCover(); });
+    textColor.addEventListener('input', e => { textState.color = e.target.value; syncLabels(); drawCover(); });
+    fontSize.addEventListener('input', e => { textState.size = Number(e.target.value); syncLabels(); drawCover(); });
+    fontFamily.addEventListener('change', e => { textState.font = e.target.value; drawCover(); });
+
+    resetBtn.addEventListener('click', resetTransform);
+
+    function point(e) {
+      const r = canvas.getBoundingClientRect();
+      const clientX = e.clientX !== undefined ? e.clientX : (e.touches && e.touches[0] ? e.touches[0].clientX : 0);
+      const clientY = e.clientY !== undefined ? e.clientY : (e.touches && e.touches[0] ? e.touches[0].clientY : 0);
+      return {
+        x: (clientX - r.left) * W / r.width,
+        y: (clientY - r.top) * H / r.height
+      };
+    }
+
+    canvas.addEventListener('pointerdown', e => {
+      const p = point(e);
+      const distToText = Math.hypot(p.x - textState.x, p.y - textState.y);
+      if (textState.text.trim() && distToText < 120) {
+        activeDragTarget = 'text';
+      } else if (photo) {
+        activeDragTarget = 'photo';
+      } else {
+        return;
+      }
+
+      draggingPhoto = true;
+      canvas.classList.add('dragging');
+      canvas.setPointerCapture(e.pointerId);
+      lastX = p.x;
+      lastY = p.y;
+    });
+
+    canvas.addEventListener('pointermove', e => {
+      if (!draggingPhoto) return;
+      const p = point(e);
+      const dx = p.x - lastX;
+      const dy = p.y - lastY;
+
+      if (activeDragTarget === 'text') {
+        textState.x += dx;
+        textState.y += dy;
+      } else {
+        x += dx;
+        y += dy;
+      }
+
+      lastX = p.x;
+      lastY = p.y;
+      drawCover();
+    });
+
+    function stopDrag() {
+      draggingPhoto = false;
+      activeDragTarget = null;
+      canvas.classList.remove('dragging');
+    }
+    canvas.addEventListener('pointerup', stopDrag);
+    canvas.addEventListener('pointercancel', stopDrag);
+
+    downloadBtn.addEventListener('click', () => {
+      if (!photo) return;
+      drawCover();
+      const a = document.createElement('a');
+      a.download = 'twibbon-mubes-himasti-2026.png';
+      a.href = canvas.toDataURL('image/png', 1.0);
+      a.click();
+      showToast('Twibbon MUBES HIMASTI berhasil diunduh!');
+    });
+
+    drawCover();
+    syncLabels();
+  </script>
+</body>
+</html>

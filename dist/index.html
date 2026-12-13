@@ -3,22 +3,441 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Pilih desain twibbon HIMASTI atau DAD IMM, unggah foto, dan unduh hasilnya.">
+  <meta name="description" content="Pusat twibbon interaktif — pilih desain, unggah foto, dan unduh hasilnya secara instan.">
   <title>Pilih Twibbon — Twibbon Kita</title>
   <style>
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:#f8f5ff;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(circle at 14% 12%,rgba(119,45,207,.38),transparent 27%),radial-gradient(circle at 88% 80%,rgba(191,0,20,.35),transparent 30%),#08050d;overflow-x:hidden}body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(170,118,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(170,118,255,.08) 1px,transparent 1px),radial-gradient(circle,#fff200 1.2px,transparent 1.5px);background-size:72px 72px,72px 72px,36px 36px;mask-image:linear-gradient(to bottom,black,transparent 90%)}.wrap{position:relative;width:min(1120px,calc(100% - 32px));margin:auto;padding:22px 0 60px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:72px}.brand{display:flex;align-items:center;gap:11px;font-weight:900}.mark{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;color:#180a26;background:linear-gradient(135deg,#fff200,#a56cff);box-shadow:0 10px 28px rgba(123,55,225,.35)}.badge{padding:8px 12px;border:1px solid rgba(255,255,255,.12);border-radius:999px;background:rgba(255,255,255,.06);font-size:.76rem;color:#cfc4df}.hero{text-align:center;max-width:790px;margin:0 auto 42px}.eyebrow{color:#fff200;font-size:.78rem;font-weight:850;letter-spacing:.16em;text-transform:uppercase}.hero h1{margin:13px 0 15px;font-size:clamp(2.8rem,7vw,5.6rem);line-height:.92;letter-spacing:-.065em}.hero h1 span{color:transparent;background:linear-gradient(100deg,#a768ff,#fff200 52%,#ff4050);background-clip:text;-webkit-background-clip:text}.hero p{margin:0 auto;max-width:630px;color:#bdb2cb;line-height:1.75}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.card{position:relative;min-height:465px;overflow:hidden;border:1px solid rgba(255,255,255,.13);border-radius:30px;color:white;text-decoration:none;background:#130c20;box-shadow:0 28px 70px rgba(0,0,0,.4);transition:transform .25s,border-color .25s}.card:hover{transform:translateY(-7px);border-color:rgba(255,255,255,.35)}.art{position:absolute;inset:0;background-position:center;background-size:cover;transition:transform .45s}.card:hover .art{transform:scale(1.035)}.himasti .art{background-image:linear-gradient(to top,#0d0618 4%,transparent 75%),url('assets/cyber-lab-bg.png')}.dad .art{background-image:linear-gradient(to top,#160305 3%,transparent 70%),url('assets/dad-reference.png')}.art:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(5,2,11,.97) 0,rgba(5,2,11,.22) 58%,rgba(5,2,11,.08))}.content{position:absolute;left:0;right:0;bottom:0;padding:28px}.tag{display:inline-flex;padding:7px 10px;border-radius:999px;background:rgba(255,255,255,.14);backdrop-filter:blur(10px);font-size:.7rem;font-weight:850;letter-spacing:.09em}.content h2{margin:13px 0 7px;font-size:clamp(1.8rem,4vw,2.7rem);letter-spacing:-.045em}.content p{margin:0 0 18px;color:#d4ccdd;line-height:1.55;font-size:.9rem}.choose{display:inline-flex;align-items:center;gap:8px;font-weight:850}.choose b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;color:#15081f}.dad .choose b{color:#8b0711}.foot{text-align:center;margin-top:30px;color:#82788e;font-size:.78rem}.whatsapp{position:fixed;right:18px;bottom:18px;z-index:5;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;color:#fff;background:#25d366;box-shadow:0 14px 34px rgba(12,92,47,.4)}.whatsapp svg{width:26px;fill:currentColor}@media(max-width:760px){.top{margin-bottom:45px}.badge{display:none}.grid{grid-template-columns:1fr}.card{min-height:420px}.hero h1{font-size:3.5rem}}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      min-height:100vh;
+      color:#f8f5ff;
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+      background:radial-gradient(circle at 14% 12%,rgba(119,45,207,.38),transparent 27%),
+                 radial-gradient(circle at 88% 80%,rgba(191,0,20,.35),transparent 30%),#08050d;
+      overflow-x:hidden;
+    }
+    body:before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      background-image:linear-gradient(rgba(170,118,255,.06) 1px,transparent 1px),
+                       linear-gradient(90deg,rgba(170,118,255,.06) 1px,transparent 1px),
+                       radial-gradient(circle,#fff200 1.2px,transparent 1.5px);
+      background-size:72px 72px,72px 72px,36px 36px;
+      mask-image:linear-gradient(to bottom,black,transparent 90%);
+    }
+    .wrap{
+      position:relative;
+      width:min(1160px,calc(100% - 32px));
+      margin:auto;
+      padding:24px 0 70px;
+    }
+    .top{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:50px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-weight:900;
+      font-size:1.15rem;
+      letter-spacing:-.03em;
+    }
+    .mark{
+      display:grid;
+      place-items:center;
+      width:42px;
+      height:42px;
+      border-radius:14px;
+      color:#180a26;
+      background:linear-gradient(135deg,#fff200,#a56cff);
+      box-shadow:0 10px 28px rgba(123,55,225,.35);
+      font-weight:900;
+    }
+    .badge{
+      padding:8px 14px;
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:999px;
+      background:rgba(255,255,255,.06);
+      font-size:.78rem;
+      color:#cfc4df;
+      font-weight:600;
+      backdrop-filter:blur(8px);
+    }
+    .hero{
+      text-align:center;
+      max-width:760px;
+      margin:0 auto 36px;
+    }
+    .eyebrow{
+      color:#fff200;
+      font-size:.78rem;
+      font-weight:850;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+      margin-bottom:8px;
+    }
+    .hero h1{
+      margin:0 0 16px;
+      font-size:clamp(2.6rem,6.5vw,5.2rem);
+      line-height:.94;
+      letter-spacing:-.065em;
+    }
+    .hero h1 span{
+      color:transparent;
+      background:linear-gradient(100deg,#a768ff,#fff200 52%,#ff4050);
+      background-clip:text;
+      -webkit-background-clip:text;
+    }
+    .hero p{
+      margin:0 auto;
+      max-width:600px;
+      color:#bdb2cb;
+      line-height:1.7;
+      font-size:1.02rem;
+    }
+    
+    /* Search & Filter Toolbar */
+    .toolbar{
+      display:flex;
+      flex-wrap:wrap;
+      gap:16px;
+      align-items:center;
+      justify-content:space-between;
+      margin:0 0 36px;
+      padding:16px 20px;
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:24px;
+      background:rgba(20,12,32,.75);
+      backdrop-filter:blur(16px);
+      box-shadow:0 16px 40px rgba(0,0,0,.3);
+    }
+    .search-box{
+      position:relative;
+      flex:1;
+      min-width:260px;
+    }
+    .search-box input{
+      width:100%;
+      padding:12px 16px 12px 42px;
+      border:1px solid rgba(255,255,255,.15);
+      border-radius:14px;
+      background:rgba(255,255,255,.05);
+      color:#fff;
+      font-size:.92rem;
+      outline:none;
+      transition:border-color .2s,box-shadow .2s;
+    }
+    .search-box input:focus{
+      border-color:#a56cff;
+      box-shadow:0 0 0 3px rgba(165,108,255,.22);
+    }
+    .search-icon{
+      position:absolute;
+      left:14px;
+      top:50%;
+      transform:translateY(-50%);
+      width:18px;
+      height:18px;
+      color:#9c8cb8;
+      pointer-events:none;
+    }
+    .filters{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+    }
+    .filter-btn{
+      padding:8px 16px;
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:999px;
+      background:rgba(255,255,255,.04);
+      color:#cbc1de;
+      font-size:.82rem;
+      font-weight:700;
+      cursor:pointer;
+      transition:all .2s;
+    }
+    .filter-btn:hover{
+      background:rgba(255,255,255,.1);
+      color:#fff;
+    }
+    .filter-btn.active{
+      background:linear-gradient(135deg,#7c3aed,#a56cff);
+      border-color:transparent;
+      color:#fff;
+      box-shadow:0 4px 16px rgba(124,58,237,.35);
+    }
+
+    /* Card Grid */
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:28px;
+    }
+    .card{
+      position:relative;
+      min-height:470px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.13);
+      border-radius:28px;
+      color:white;
+      text-decoration:none;
+      background:#130c20;
+      box-shadow:0 24px 60px rgba(0,0,0,.45);
+      transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s;
+    }
+    .card:hover{
+      transform:translateY(-8px);
+      border-color:rgba(255,242,0,.4);
+      box-shadow:0 32px 80px rgba(123,55,225,.3);
+    }
+    .card.hidden{
+      display:none;
+    }
+    .art{
+      position:absolute;
+      inset:0;
+      background-position:center;
+      background-size:cover;
+      transition:transform .5s cubic-bezier(.2,.8,.2,1);
+    }
+    .card:hover .art{
+      transform:scale(1.04);
+    }
+    .himasti .art{
+      background-image:linear-gradient(to top,#0d0618 6%,transparent 75%),url('assets/cyber-lab-bg.png');
+    }
+    .mubes .art{
+      background-image:linear-gradient(to top,#110620 6%,transparent 75%),url('assets/mubes-himasti-2026.png');
+    }
+    .dad .art{
+      background-image:linear-gradient(to top,#160305 6%,transparent 70%),url('assets/dad-reference.png');
+    }
+    .art:after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(to top,rgba(5,2,11,.96) 0,rgba(5,2,11,.25) 58%,rgba(5,2,11,.08));
+    }
+    .content{
+      position:absolute;
+      left:0;
+      right:0;
+      bottom:0;
+      padding:30px;
+    }
+    .tag{
+      display:inline-flex;
+      padding:6px 12px;
+      border-radius:999px;
+      background:rgba(255,255,255,.14);
+      backdrop-filter:blur(10px);
+      font-size:.72rem;
+      font-weight:850;
+      letter-spacing:.09em;
+    }
+    .content h2{
+      margin:14px 0 8px;
+      font-size:clamp(1.8rem,3.5vw,2.4rem);
+      letter-spacing:-.045em;
+    }
+    .content p{
+      margin:0 0 20px;
+      color:#d4ccdd;
+      line-height:1.6;
+      font-size:.92rem;
+    }
+    .choose{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      font-weight:850;
+      font-size:.92rem;
+    }
+    .choose b{
+      display:grid;
+      place-items:center;
+      width:32px;
+      height:32px;
+      border-radius:50%;
+      background:#fff;
+      color:#15081f;
+      transition:transform .2s;
+    }
+    .card:hover .choose b{
+      transform:translateX(4px);
+    }
+    .dad .choose b{
+      color:#8b0711;
+    }
+    .no-results{
+      grid-column:1/-1;
+      text-align:center;
+      padding:60px 20px;
+      color:#9e8fb8;
+      font-size:1.05rem;
+      display:none;
+    }
+    .no-results.show{
+      display:block;
+    }
+    .foot{
+      text-align:center;
+      margin-top:40px;
+      color:#82788e;
+      font-size:.8rem;
+    }
+    .whatsapp{
+      position:fixed;
+      right:20px;
+      bottom:20px;
+      z-index:10;
+      display:grid;
+      place-items:center;
+      width:54px;
+      height:54px;
+      border-radius:50%;
+      color:#fff;
+      background:#25d366;
+      box-shadow:0 14px 34px rgba(12,92,47,.45);
+      transition:transform .2s;
+    }
+    .whatsapp:hover{
+      transform:scale(1.08);
+    }
+    .whatsapp svg{
+      width:26px;
+      fill:currentColor;
+    }
+    @media(max-width:760px){
+      .top{margin-bottom:30px}
+      .badge{display:none}
+      .toolbar{padding:12px;gap:12px}
+      .grid{grid-template-columns:1fr;gap:20px}
+      .card{min-height:420px}
+      .hero h1{font-size:3.2rem}
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <header class="top"><div class="brand"><span class="mark">T</span> Twibbon Kita</div><div class="badge">2 desain tersedia · gratis</div></header>
-    <section class="hero"><div class="eyebrow">Pilih gaya kamu</div><h1>Satu foto, <span>dua cerita.</span></h1><p>Pilih twibbon yang ingin digunakan. Setiap desain memiliki editor sendiri untuk mengatur posisi, ukuran, dan rotasi foto.</p></section>
-    <main class="grid" aria-label="Pilihan twibbon">
-      <a class="card himasti" href="himasti.html"><div class="art"></div><div class="content"><span class="tag">CYBER · UNGU</span><h2>HIMASTI 2026</h2><p>Nuansa teknologi informasi dengan neon ungu, sirkuit, dan identitas HIMASTI.</p><span class="choose">Pilih twibbon <b>→</b></span></div></a>
-      <a class="card dad" href="dad.html"><div class="art"></div><div class="content"><span class="tag">ENGINEERING · MERAH</span><h2>DAD IMM</h2><p>Gaya merah tegas Darul Arqam Dasar dengan elemen kampus dan teknik.</p><span class="choose">Pilih twibbon <b>→</b></span></div></a>
+    <header class="top">
+      <div class="brand"><span class="mark">T</span> Twibbon Kita</div>
+      <div class="badge">3 desain tersedia · 100% gratis</div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">Pilih gaya kamu</div>
+      <h1>Satu foto, <span>dua cerita.</span></h1>
+      <p>Pilih twibbon resmi yang ingin digunakan. Setiap desain dilengkapi editor interaktif untuk mengatur posisi, ukuran, dan rotasi foto secara presisi.</p>
+    </section>
+
+    <!-- Search & Category Toolbar -->
+    <div class="toolbar">
+      <div class="search-box">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" id="searchInput" placeholder="Cari twibbon (cth: HIMASTI, MUBES, DAD)..." aria-label="Cari twibbon">
+      </div>
+      <div class="filters" role="group" aria-label="Filter kategori">
+        <button class="filter-btn active" data-filter="all">Semua</button>
+        <button class="filter-btn" data-filter="himasti">HIMASTI</button>
+        <button class="filter-btn" data-filter="dad">DAD IMM</button>
+      </div>
+    </div>
+
+    <main class="grid" id="twibbonGrid" aria-label="Pilihan twibbon">
+      <a class="card himasti" href="himasti.html" data-category="himasti" data-keywords="himasti 2026 cyber ungu teknik informasi pradiksar ummat">
+        <div class="art"></div>
+        <div class="content">
+          <span class="tag">CYBER · UNGU</span>
+          <h2>HIMASTI 2026</h2>
+          <p>Nuansa teknologi informasi dengan neon ungu, sirkuit, dan identitas resmi HIMASTI Ummat.</p>
+          <span class="choose">Pilih twibbon <b>→</b></span>
+        </div>
+      </a>
+
+      <a class="card mubes" href="mubes.html" data-category="himasti" data-keywords="mubes himasti 2026 musyawarah besar teknik informasi ummat">
+        <div class="art"></div>
+        <div class="content">
+          <span class="tag">FUTURISTIK · MUBES</span>
+          <h2>MUBES HIMASTI 2026</h2>
+          <p>Bingkai resmi Musyawarah Besar HIMASTI 2026 dengan nuansa futuristik profesional.</p>
+          <span class="choose">Pilih twibbon <b>→</b></span>
+        </div>
+      </a>
+
+      <a class="card dad" href="dad.html" data-category="dad" data-keywords="dad imm darul arqam dasar merah teknik al khattab">
+        <div class="art"></div>
+        <div class="content">
+          <span class="tag">ENGINEERING · MERAH</span>
+          <h2>DAD IMM</h2>
+          <p>Gaya merah tegas Darul Arqam Dasar Komisariat Al Khattab Fakultas Teknik.</p>
+          <span class="choose">Pilih twibbon <b>→</b></span>
+        </div>
+      </a>
+
+      <div class="no-results" id="noResults">
+        <p>Tidak ada twibbon yang cocok dengan kata kunci pencarian Anda.</p>
+      </div>
     </main>
-    <div class="foot">Foto diproses langsung di perangkat dan tidak dikirim ke server.</div>
+
+    <div class="foot">Foto diproses langsung di perangkat Anda dan tidak dikirim ke server.</div>
   </div>
-  <a class="whatsapp" href="https://wa.me/?text=Saya%20mengerti%20cara%20menggunakan%20Twibbon%20Kita." target="_blank" rel="noopener noreferrer" aria-label="Buka WhatsApp"><svg viewBox="0 0 32 32"><path d="M19.11 17.46c-.28-.14-1.66-.82-1.92-.91-.26-.09-.45-.14-.64.14-.19.28-.73.91-.9 1.1-.16.19-.33.21-.61.07-.28-.14-1.18-.43-2.24-1.38-.83-.74-1.39-1.65-1.55-1.93-.16-.28-.02-.43.12-.57.13-.13.28-.33.42-.49.14-.16.19-.28.28-.47.09-.19.05-.35-.02-.49-.07-.14-.64-1.54-.87-2.11-.23-.55-.46-.48-.64-.49h-.54c-.19 0-.49.07-.75.35-.26.28-.99.96-.99 2.35s1.01 2.73 1.15 2.92c.14.19 1.99 3.03 4.81 4.25.67.29 1.2.46 1.61.59.68.21 1.29.18 1.78.11.54-.08 1.66-.68 1.9-1.33.23-.65.23-1.22.16-1.33-.07-.12-.26-.19-.54-.33zM16.03 3.2A12.67 12.67 0 0 0 5.14 22.32L3.2 28.8l6.64-1.9a12.7 12.7 0 1 0 6.19-23.7zm0 22.94c-2.04 0-4.02-.6-5.71-1.72l-.41-.27-3.94 1.13 1.15-3.84-.27-.42a10.23 10.23 0 1 1 9.18 5.12z"/></svg></a>
+
+  <a class="whatsapp" href="https://wa.me/?text=Halo,%20saya%20ingin%20menggunakan%20Twibbon%20Kita." target="_blank" rel="noopener noreferrer" aria-label="Buka WhatsApp"><svg viewBox="0 0 32 32"><path d="M19.11 17.46c-.28-.14-1.66-.82-1.92-.91-.26-.09-.45-.14-.64.14-.19.28-.73.91-.9 1.1-.16.19-.33.21-.61.07-.28-.14-1.18-.43-2.24-1.38-.83-.74-1.39-1.65-1.55-1.93-.16-.28-.02-.43.12-.57.13-.13.28-.33.42-.49.14-.16.19-.28.28-.47.09-.19.05-.35-.02-.49-.07-.14-.64-1.54-.87-2.11-.23-.55-.46-.48-.64-.49h-.54c-.19 0-.49.07-.75.35-.26.28-.99.96-.99 2.35s1.01 2.73 1.15 2.92c.14.19 1.99 3.03 4.81 4.25.67.29 1.2.46 1.61.59.68.21 1.29.18 1.78.11.54-.08 1.66-.68 1.9-1.33.23-.65.23-1.22.16-1.33-.07-.12-.26-.19-.54-.33zM16.03 3.2A12.67 12.67 0 0 0 5.14 22.32L3.2 28.8l6.64-1.9a12.7 12.7 0 1 0 6.19-23.7zm0 22.94c-2.04 0-4.02-.6-5.71-1.72l-.41-.27-3.94 1.13 1.15-3.84-.27-.42a10.23 10.23 0 1 1 9.18 5.12z"/></svg></a>
+
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.card');
+    const noResults = document.getElementById('noResults');
+
+    let currentFilter = 'all';
+    let searchQuery = '';
+
+    function filterCards() {
+      let visibleCount = 0;
+      cards.forEach(card => {
+        const category = card.getAttribute('data-category');
+        const keywords = card.getAttribute('data-keywords') || '';
+        
+        const matchesCategory = (currentFilter === 'all' || category === currentFilter);
+        const matchesSearch = (keywords.includes(searchQuery) || card.textContent.toLowerCase().includes(searchQuery));
+
+        if (matchesCategory && matchesSearch) {
+          card.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+
+      if (visibleCount === 0) {
+        noResults.classList.add('show');
+      } else {
+        noResults.classList.remove('show');
+      }
+    }
+
+    searchInput.addEventListener('input', e => {
+      searchQuery = e.target.value.toLowerCase().trim();
+      filterCards();
+    });
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.getAttribute('data-filter');
+        filterCards();
+      });
+    });
+  </script>
 </body>
 </html>
