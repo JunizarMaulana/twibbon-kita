@@ -191,18 +191,19 @@
       position:relative;
       min-height:480px;
       overflow:hidden;
-      border:1px solid rgba(255,255,255,.09);
+      border:1px solid rgba(255,255,255,.12);
       border-radius:28px;
       color:white;
       text-decoration:none;
-      background:#0f172a;
+      background:rgba(15,23,42,.65);
+      backdrop-filter:blur(16px);
       box-shadow:0 24px 60px rgba(0,0,0,.5);
       transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s;
     }
     .card:hover{
       transform:translateY(-8px);
-      border-color:rgba(139,92,246,.5);
-      box-shadow:0 35px 80px rgba(139,92,246,.25);
+      border-color:rgba(139,92,246,.6);
+      box-shadow:0 35px 80px rgba(139,92,246,.3);
     }
     .card.hidden{
       display:none;
@@ -213,24 +214,19 @@
       background-position:center;
       background-size:cover;
       transition:transform .6s cubic-bezier(.2,.8,.2,1);
+      z-index:0;
     }
     .card:hover .art{
       transform:scale(1.04);
     }
     .himasti .art{
-      background-image:linear-gradient(to top,#070a14 10%,transparent 75%),url('assets/cyber-lab-bg.png');
+      background-image:linear-gradient(to top,#070a14 15%,rgba(7,10,20,.8) 60%,transparent),url('assets/cyber-lab-bg.png');
     }
     .mubes .art{
-      background-image:linear-gradient(to top,#070a14 10%,transparent 75%),url('assets/mubes-himasti-2026.png');
+      background-image:linear-gradient(to top,#070a14 15%,rgba(7,10,20,.8) 60%,transparent),url('assets/mubes-himasti-2026.png');
     }
     .dad .art{
-      background-image:linear-gradient(to top,#070a14 10%,transparent 75%),url('assets/dad-reference.png');
-    }
-    .art:after{
-      content:"";
-      position:absolute;
-      inset:0;
-      background:linear-gradient(to top,rgba(7,10,20,.95) 0,rgba(7,10,20,.3) 60%,rgba(7,10,20,.1));
+      background-image:linear-gradient(to top,#070a14 15%,rgba(7,10,20,.8) 60%,transparent),url('assets/dad-reference.png');
     }
     .content{
       position:absolute;
@@ -238,18 +234,20 @@
       right:0;
       bottom:0;
       padding:32px;
+      z-index:1;
+      background:linear-gradient(to top,rgba(7,10,20,.95) 40%,rgba(7,10,20,.6) 80%,transparent);
     }
     .tag{
       display:inline-flex;
       padding:6px 14px;
       border-radius:999px;
-      background:rgba(255,255,255,.08);
+      background:rgba(255,255,255,.1);
       backdrop-filter:blur(10px);
       font-size:.74rem;
       font-weight:800;
       letter-spacing:.08em;
       color:#e2e8f0;
-      border:1px solid rgba(255,255,255,.1);
+      border:1px solid rgba(255,255,255,.15);
     }
     .content h2{
       margin:14px 0 8px;
