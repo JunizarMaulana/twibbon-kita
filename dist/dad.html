@@ -2,8 +2,8 @@
 <html lang="id">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Editor twibbon DAD IMM — unggah foto, kustomisasi teks nama, atur posisi, dan unduh hasil HD.">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Editor twibbon DAD IMM — unggah foto, atur posisi, zoom dan putar, lalu unduh hasil PNG HD.">
   <title>Editor DAD IMM — Twibbon Kita</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,10 +31,10 @@
       background-size:64px 64px;
       mask-image:linear-gradient(to bottom,black,transparent 90%);
     }
-    button,input,select{font:inherit}
+    button,input{font:inherit}
     button{cursor:pointer}
     .shell{
-      width:min(1240px,calc(100% - 32px));
+      width:min(1200px,calc(100% - 32px));
       margin:auto;
     }
     .topbar{
@@ -89,7 +89,7 @@
     /* 2-Column Desktop Layout */
     .editor-layout{
       display:grid;
-      grid-template-columns:minmax(0,1.05fr) minmax(380px,.95fr);
+      grid-template-columns:minmax(0,1.05fr) minmax(360px,.95fr);
       gap:36px;
       align-items:start;
       padding:10px 0 70px;
@@ -156,10 +156,61 @@
       background:rgba(15,23,42,.85);
       border:1px solid rgba(255,255,255,.09);
       border-radius:32px;
-      padding:32px;
+      padding:30px;
       box-shadow:0 24px 60px rgba(0,0,0,.5);
       backdrop-filter:blur(20px);
     }
+    .steps{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:8px;
+      margin-bottom:26px;
+      padding:6px;
+      border-radius:16px;
+      background:rgba(255,255,255,.03);
+      border:1px solid rgba(255,255,255,.07);
+    }
+    .step-pill{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:7px;
+      padding:10px 8px;
+      border-radius:12px;
+      font-size:.76rem;
+      font-weight:750;
+      color:#64748b;
+      transition:all .25s;
+      text-align:center;
+    }
+    .step-pill .num{
+      display:grid;
+      place-items:center;
+      width:20px;
+      height:20px;
+      border-radius:50%;
+      background:rgba(255,255,255,.07);
+      font-size:.7rem;
+      font-weight:850;
+      flex-shrink:0;
+    }
+    .step-pill.active{
+      background:rgba(139,92,246,.16);
+      color:#e2e8f0;
+      border:1px solid rgba(139,92,246,.35);
+    }
+    .step-pill.active .num{
+      background:linear-gradient(135deg,#c084fc,#38bdf8);
+      color:#070a14;
+    }
+    .step-pill.done{
+      color:#38bdf8;
+    }
+    .step-pill.done .num{
+      background:rgba(56,189,248,.2);
+      color:#38bdf8;
+    }
+
     .section-title{
       font-size:.82rem;
       font-weight:850;
@@ -177,24 +228,36 @@
       border-bottom:1px solid rgba(255,255,255,.07);
     }
     .control-group:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none}
-    
+
     .upload{
       position:relative;
       width:100%;
       display:flex;
+      flex-direction:column;
       align-items:center;
       justify-content:center;
-      gap:10px;
+      gap:6px;
       border:2px dashed rgba(139,92,246,.4);
       border-radius:18px;
-      padding:22px;
+      padding:24px 18px;
       background:rgba(139,92,246,.04);
       color:#e2e8f0;
       font-weight:800;
       font-size:.95rem;
+      text-align:center;
       transition:all .2s;
+      cursor:pointer;
     }
-    .upload:hover{border-color:#38bdf8;background:rgba(56,189,248,.06);color:#fff}
+    .upload small{
+      font-size:.76rem;
+      font-weight:500;
+      color:#94a3b8;
+    }
+    .upload:hover,.upload.dragover{
+      border-color:#38bdf8;
+      background:rgba(56,189,248,.08);
+      color:#fff;
+    }
     .upload input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
 
     .sliders-grid{
@@ -207,60 +270,12 @@
     .field label{display:flex;justify-content:space-between;color:#94a3b8;font-size:.78rem;font-weight:750;margin-bottom:6px}
     .field output{color:#fff;font-weight:800}
     input[type=range]{width:100%;accent-color:#8b5cf6;height:6px;border-radius:3px;background:rgba(255,255,255,.1);outline:none}
-
-    .text-controls{
-      display:grid;
-      grid-template-columns:1fr;
-      gap:14px;
-    }
-    .text-input-wrap input[type=text], .text-input-wrap select{
-      width:100%;
-      padding:12px 16px;
-      border:1px solid rgba(255,255,255,.1);
-      border-radius:14px;
-      background:rgba(255,255,255,.03);
-      color:#fff;
-      font-size:.92rem;
-      outline:none;
-      transition:all .2s;
-    }
-    .text-input-wrap input[type=text]:focus, .text-input-wrap select:focus{
-      border-color:#8b5cf6;
-      background:rgba(255,255,255,.06);
-      box-shadow:0 0 0 3px rgba(139,92,246,.2);
-    }
-    .text-row{
-      display:grid;
-      grid-template-columns:1fr auto;
-      gap:12px;
-      align-items:center;
-    }
-    .color-picker-wrap{
-      display:flex;
-      align-items:center;
-      gap:10px;
-      padding:8px 14px;
-      border:1px solid rgba(255,255,255,.1);
-      border-radius:14px;
-      background:rgba(255,255,255,.03);
-      font-size:.82rem;
-      font-weight:750;
-      color:#94a3b8;
-    }
-    input[type=color]{
-      width:28px;
-      height:28px;
-      border:0;
-      border-radius:50%;
-      background:none;
-      cursor:pointer;
-    }
+    input[type=range]:disabled{opacity:.4;cursor:not-allowed}
 
     .actions-grid{
       display:grid;
       grid-template-columns:auto 1fr;
       gap:12px;
-      margin-top:24px;
     }
     .ghost-btn, .download-btn{
       border:0;
@@ -268,7 +283,7 @@
       padding:15px 20px;
       font-weight:850;
       font-size:.95rem;
-      transition:transform .2s,box-shadow .2s;
+      transition:transform .2s,box-shadow .2s,background .2s;
     }
     .ghost-btn{
       background:rgba(255,255,255,.05);
@@ -288,7 +303,7 @@
       color:#94a3b8;
       font-size:.8rem;
       margin:14px 0 0;
-      line-height:1.4;
+      line-height:1.45;
     }
 
     .toast{
@@ -315,9 +330,10 @@
       .controls-pane{max-width:560px;margin:auto;width:100%}
     }
     @media(max-width:520px){
-      .shell{width:min(100% - 16px,1240px)}
+      .shell{width:min(100% - 16px,1200px)}
       .studio,.controls-pane{padding:16px;border-radius:24px}
-      .sliders-grid{grid-template-columns:1fr}
+      .sliders-grid,.actions-grid{grid-template-columns:1fr}
+      .step-pill{font-size:.7rem;padding:8px 4px;gap:5px}
     }
   </style>
 </head>
@@ -334,7 +350,6 @@
     </header>
 
     <main class="editor-layout">
-      <!-- Left Column: Canvas Preview -->
       <section class="preview-pane">
         <div class="studio">
           <div class="canvas-wrap" id="canvasWrap">
@@ -349,68 +364,47 @@
               </div>
             </div>
           </div>
-          <p class="tip">💡 Tips: Geser foto atau teks langsung pada area canvas untuk mengatur posisinya.</p>
+          <p class="tip">💡 Tips: Geser foto langsung pada area kanvas atau gunakan slider zoom &amp; putar.</p>
         </div>
       </section>
 
-      <!-- Right Column: Controls & Text Editor -->
-      <section class="controls-pane" aria-label="Panel Kontrol Editor DAD">
+      <section class="controls-pane" aria-label="Panel Kontrol Editor DAD IMM">
+        <div class="steps" aria-label="Alur 3 langkah editor">
+          <div class="step-pill active" id="step1"><span class="num">1</span><span>Unggah</span></div>
+          <div class="step-pill" id="step2"><span class="num">2</span><span>Atur Posisi</span></div>
+          <div class="step-pill" id="step3"><span class="num">3</span><span>Unduh HD</span></div>
+        </div>
+
         <div class="control-group">
-          <div class="section-title">📁 1. Unggah Foto</div>
-          <label class="upload">
-            <span>＋ Klik atau seret foto ke sini</span>
+          <div class="section-title">1. Unggah Foto</div>
+          <label class="upload" id="uploadDrop">
+            <span>＋ Pilih atau seret foto ke sini</span>
+            <small>Mendukung JPG, PNG, WebP (maks. 15 MB)</small>
             <input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp">
           </label>
         </div>
 
         <div class="control-group">
-          <div class="section-title">✏️ 2. Kustomisasi Teks / Nama</div>
-          <div class="text-controls">
-            <div class="text-input-wrap">
-              <input id="customText" type="text" placeholder="Ketik nama atau keterangan di sini..." value="">
+          <div class="section-title">2. Atur Posisi, Zoom &amp; Putar</div>
+          <div class="sliders-grid">
+            <div class="field">
+              <label for="zoom">Perbesar <output id="zoomValue">100%</output></label>
+              <input id="zoom" type="range" min="100" max="300" value="100" disabled>
             </div>
-            <div class="text-row">
-              <div class="text-input-wrap">
-                <label for="fontFamily" style="font-size:.74rem;color:#94a3b8;font-weight:750;display:block;margin-bottom:4px">Gaya Font</label>
-                <select id="fontFamily">
-                  <option value="Inter, system-ui, sans-serif">Modern (Inter)</option>
-                  <option value="Arial, sans-serif">Clean (Arial)</option>
-                  <option value="monospace">Console (Monospace)</option>
-                  <option value="Georgia, serif">Classic (Georgia)</option>
-                </select>
-              </div>
-              <div>
-                <label style="font-size:.74rem;color:#94a3b8;font-weight:750;display:block;margin-bottom:4px">Warna</label>
-                <div class="color-picker-wrap">
-                  <input id="textColor" type="color" value="#ffffff">
-                  <span id="colorVal">#FFFFFF</span>
-                </div>
-              </div>
-            </div>
-            <div class="field" style="margin-top:4px">
-              <label for="fontSize">Ukuran Teks <output id="fontSizeVal">40px</output></label>
-              <input id="fontSize" type="range" min="24" max="80" value="40">
+            <div class="field">
+              <label for="rotate">Putar <output id="rotateValue">0°</output></label>
+              <input id="rotate" type="range" min="-30" max="30" value="0" disabled>
             </div>
           </div>
         </div>
 
         <div class="control-group">
-          <div class="section-title">🔍 3. Posisi & Transformasi Foto</div>
-          <div class="sliders-grid">
-            <div class="field">
-              <label for="zoom">Perbesar <output id="zoomValue">100%</output></label>
-              <input id="zoom" type="range" min="100" max="300" value="100">
-            </div>
-            <div class="field">
-              <label for="rotate">Putar <output id="rotateValue">0°</output></label>
-              <input id="rotate" type="range" min="-30" max="30" value="0">
-            </div>
+          <div class="section-title">3. Simpan Hasil PNG HD</div>
+          <div class="actions-grid">
+            <button class="ghost-btn" id="resetBtn" type="button" disabled>Atur Ulang</button>
+            <button class="download-btn" id="downloadBtn" type="button" disabled>⬇ Unduh PNG HD</button>
           </div>
-        </div>
-
-        <div class="actions-grid">
-          <button class="ghost-btn" id="resetBtn" disabled>Atur Ulang</button>
-          <button class="download-btn" id="downloadBtn" disabled>⬇ Unduh Twibbon HD</button>
+          <p class="tip">Resolusi output 1080 × 1080 px · Diproses langsung di perangkat Anda.</p>
         </div>
       </section>
     </main>
@@ -421,6 +415,7 @@
   <script>
     const canvas = document.querySelector('#canvas');
     const ctx = canvas.getContext('2d');
+    const uploadDrop = document.querySelector('#uploadDrop');
     const fileInput = document.querySelector('#fileInput');
     const zoom = document.querySelector('#zoom');
     const rotate = document.querySelector('#rotate');
@@ -430,60 +425,66 @@
     const downloadBtn = document.querySelector('#downloadBtn');
     const emptyState = document.querySelector('#emptyState');
     const toast = document.querySelector('#toast');
-
-    const customText = document.querySelector('#customText');
-    const textColor = document.querySelector('#textColor');
-    const colorVal = document.querySelector('#colorVal');
-    const fontSize = document.querySelector('#fontSize');
-    const fontSizeVal = document.querySelector('#fontSizeVal');
-    const fontFamily = document.querySelector('#fontFamily');
+    const step1 = document.querySelector('#step1');
+    const step2 = document.querySelector('#step2');
+    const step3 = document.querySelector('#step3');
 
     const W = 1080, H = 1080;
-    const CIRCLE = {x: 540, y: 520, r: 355};
+    const CIRCLE = {x: 538, y: 450, r: 292};
+    const SEED = {x: 538, y: 440};
 
-    let photo = null, baseScale = 1, scale = 1, angle = 0, x = W / 2, y = CIRCLE.y;
-    
-    let textState = {
-      text: '',
-      color: '#ffffff',
-      size: 40,
-      font: 'Inter, system-ui, sans-serif',
-      x: W / 2,
-      y: 930,
-      dragging: false
-    };
+    let photo = null, baseScale = 1, scale = 1, angle = 0, x = CIRCLE.x, y = CIRCLE.y;
+    let dragging = false, lastX = 0, lastY = 0;
 
-    let draggingPhoto = false, lastX = 0, lastY = 0, activeDragTarget = null;
-
-    const frame = new Image();
+    const rawFrame = new Image();
     let frameOverlay = null;
 
-    frame.onload = () => {
+    rawFrame.onload = () => {
       frameOverlay = buildFrameOverlay();
       drawCover();
     };
-    frame.src = 'assets/dad-reference.png';
+    rawFrame.src = 'assets/dad-reference.png';
 
     function buildFrameOverlay() {
       const c = document.createElement('canvas');
-      const x = c.getContext('2d');
-      c.width = W; c.height = H;
-      x.drawImage(frame, 0, 0, W, H);
-      const imgData = x.getImageData(0, 0, W, H), data = imgData.data;
-      for (let py = 0; py < H; py++) {
-        for (let px = 0; px < W; px++) {
-          const i = (py * W + px) * 4;
-          const r = data[i], g = data[i+1], b = data[i+2];
-          const dist = Math.hypot(px - CIRCLE.x, py - CIRCLE.y);
-          if (dist < CIRCLE.r - 2 && r > 135 && g > 135 && b > 135 && Math.abs(r - g) < 42 && Math.abs(g - b) < 42) {
-            data[i+3] = 0;
-          }
-        }
+      const cx = c.getContext('2d');
+      c.width = W;
+      c.height = H;
+      cx.drawImage(rawFrame, 0, 0, W, H);
+      const imgData = cx.getImageData(0, 0, W, H);
+      const data = imgData.data;
+      const seen = new Uint8Array(W * H);
+      const queue = new Int32Array(W * H);
+      let head = 0, tail = 0;
+
+      const canOpen = idx => {
+        const p = idx * 4;
+        const r = data[p], g = data[p + 1], b = data[p + 2];
+        const hi = Math.max(r, g, b), lo = Math.min(r, g, b);
+        return data[p + 3] > 0 && lo > 135 && (hi - lo) < 42;
+      };
+      const add = (px, py) => {
+        if (px < 0 || px >= W || py < 0 || py >= H) return;
+        const idx = py * W + px;
+        if (seen[idx] || !canOpen(idx)) return;
+        seen[idx] = 1;
+        queue[tail++] = idx;
+      };
+
+      add(SEED.x, SEED.y);
+      while (head < tail) {
+        const idx = queue[head++];
+        const px = idx % W;
+        const py = (idx / W) | 0;
+        data[idx * 4 + 3] = 0;
+        add(px - 1, py);
+        add(px + 1, py);
+        add(px, py - 1);
+        add(px, py + 1);
       }
-      x.putImageData(imgData, 0, 0);
-      const res = new Image();
-      res.src = c.toDataURL();
-      return res;
+
+      cx.putImageData(imgData, 0, 0);
+      return c;
     }
 
     function drawCover() {
@@ -510,23 +511,23 @@
       }
       ctx.restore();
 
-      if (frameOverlay && frameOverlay.complete && frameOverlay.naturalWidth) {
+      if (frameOverlay) {
         ctx.drawImage(frameOverlay, 0, 0, W, H);
-      } else if (frame.complete && frame.naturalWidth) {
-        ctx.drawImage(frame, 0, 0, W, H);
+      } else if (rawFrame.complete && rawFrame.naturalWidth) {
+        ctx.drawImage(rawFrame, 0, 0, W, H);
       }
+    }
 
-      if (textState.text.trim()) {
-        ctx.save();
-        ctx.font = `800 ${textState.size}px ${textState.font}`;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.shadowColor = 'rgba(0,0,0,.85)';
-        ctx.shadowBlur = 12;
-        ctx.fillStyle = textState.color;
-        ctx.fillText(textState.text, textState.x, textState.y);
-        ctx.restore();
+    function updateSteps(downloaded = false) {
+      if (!photo) {
+        step1.className = 'step-pill active';
+        step2.className = 'step-pill';
+        step3.className = 'step-pill';
+        return;
       }
+      step1.className = 'step-pill done';
+      step2.className = downloaded ? 'step-pill done' : 'step-pill active';
+      step3.className = downloaded ? 'step-pill done' : 'step-pill active';
     }
 
     function resetTransform() {
@@ -538,8 +539,6 @@
       y = CIRCLE.y;
       zoom.value = 100;
       rotate.value = 0;
-      textState.x = W / 2;
-      textState.y = 930;
       syncLabels();
       drawCover();
     }
@@ -547,9 +546,7 @@
     function syncLabels() {
       zoomValue.textContent = Math.round(scale * 100) + '%';
       rotateValue.textContent = angle + '°';
-      fontSizeVal.textContent = textState.size + 'px';
-      colorVal.textContent = textState.color.toUpperCase();
-    }   
+    }
 
     function showToast(message) {
       toast.textContent = message;
@@ -558,14 +555,17 @@
       showToast.t = setTimeout(() => toast.classList.remove('show'), 2400);
     }
 
-    fileInput.addEventListener('change', e => {
-      const file = e.target.files[0];
+    function loadFile(file) {
       if (!file) return;
+      if (!/^image\/(jpeg|png|webp)$/.test(file.type)) {
+        showToast('Gunakan file JPG, PNG, atau WebP.');
+        return;
+      }
       if (file.size > 15 * 1024 * 1024) {
         showToast('Ukuran foto maksimal 15 MB.');
         return;
       }
-      
+
       if (photo) {
         photo.src = '';
         photo = null;
@@ -577,8 +577,11 @@
         img.onload = () => {
           photo = img;
           emptyState.classList.add('hidden');
+          zoom.disabled = false;
+          rotate.disabled = false;
           resetBtn.disabled = false;
           downloadBtn.disabled = false;
+          updateSteps(false);
           resetTransform();
           showToast('Foto berhasil dimuat — silakan atur posisinya.');
         };
@@ -586,17 +589,37 @@
         img.src = reader.result;
       };
       reader.readAsDataURL(file);
+    }
+
+    fileInput.addEventListener('change', e => loadFile(e.target.files[0]));
+
+    uploadDrop.addEventListener('dragover', e => {
+      e.preventDefault();
+      uploadDrop.classList.add('dragover');
+    });
+    uploadDrop.addEventListener('dragleave', () => uploadDrop.classList.remove('dragover'));
+    uploadDrop.addEventListener('drop', e => {
+      e.preventDefault();
+      uploadDrop.classList.remove('dragover');
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+        loadFile(e.dataTransfer.files[0]);
+      }
     });
 
-    zoom.addEventListener('input', () => { scale = Number(zoom.value) / 100; syncLabels(); drawCover(); });
-    rotate.addEventListener('input', () => { angle = Number(rotate.value); syncLabels(); drawCover(); });
-    
-    customText.addEventListener('input', e => { textState.text = e.target.value; drawCover(); });
-    textColor.addEventListener('input', e => { textState.color = e.target.value; syncLabels(); drawCover(); });
-    fontSize.addEventListener('input', e => { textState.size = Number(e.target.value); syncLabels(); drawCover(); });
-    fontFamily.addEventListener('change', e => { textState.font = e.target.value; drawCover(); });
-
-    resetBtn.addEventListener('click', resetTransform);
+    zoom.addEventListener('input', () => {
+      scale = Number(zoom.value) / 100;
+      syncLabels();
+      drawCover();
+    });
+    rotate.addEventListener('input', () => {
+      angle = Number(rotate.value);
+      syncLabels();
+      drawCover();
+    });
+    resetBtn.addEventListener('click', () => {
+      resetTransform();
+      showToast('Posisi foto dikembalikan ke semula.');
+    });
 
     function point(e) {
       const r = canvas.getBoundingClientRect();
@@ -609,17 +632,9 @@
     }
 
     canvas.addEventListener('pointerdown', e => {
+      if (!photo) return;
       const p = point(e);
-      const distToText = Math.hypot(p.x - textState.x, p.y - textState.y);
-      if (textState.text.trim() && distToText < 120) {
-        activeDragTarget = 'text';
-      } else if (photo) {
-        activeDragTarget = 'photo';
-      } else {
-        return;
-      }
-
-      draggingPhoto = true;
+      dragging = true;
       canvas.classList.add('dragging');
       canvas.setPointerCapture(e.pointerId);
       lastX = p.x;
@@ -627,31 +642,31 @@
     });
 
     canvas.addEventListener('pointermove', e => {
-      if (!draggingPhoto) return;
+      if (!dragging) return;
       const p = point(e);
-      const dx = p.x - lastX;
-      const dy = p.y - lastY;
-
-      if (activeDragTarget === 'text') {
-        textState.x += dx;
-        textState.y += dy;
-      } else {
-        x += dx;
-        y += dy;
-      }
-
+      x += p.x - lastX;
+      y += p.y - lastY;
       lastX = p.x;
       lastY = p.y;
       drawCover();
     });
 
     function stopDrag() {
-      draggingPhoto = false;
-      activeDragTarget = null;
+      dragging = false;
       canvas.classList.remove('dragging');
     }
     canvas.addEventListener('pointerup', stopDrag);
     canvas.addEventListener('pointercancel', stopDrag);
+
+    canvas.addEventListener('wheel', e => {
+      if (!photo) return;
+      e.preventDefault();
+      const next = Math.min(300, Math.max(100, Number(zoom.value) - Math.sign(e.deltaY) * 8));
+      zoom.value = next;
+      scale = next / 100;
+      syncLabels();
+      drawCover();
+    }, {passive: false});
 
     downloadBtn.addEventListener('click', () => {
       if (!photo) return;
@@ -660,7 +675,8 @@
       a.download = 'twibbon-dad-imm.png';
       a.href = canvas.toDataURL('image/png', 1.0);
       a.click();
-      showToast('Twibbon DAD IMM berhasil diunduh!');
+      updateSteps(true);
+      showToast('Twibbon DAD IMM HD berhasil diunduh!');
     });
 
     drawCover();
