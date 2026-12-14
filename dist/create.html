@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Unggah bingkai twibbon PNG transparan kustom, deteksi area lubang otomatis atau floodfill, lalu simpan ke penyimpanan lokal.">
+  <title>Buat Twibbon Kustom — Twibbon Kita</title>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/editorial.css">
+  <style>
+    .canvas-header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:14px;
+    }
+    .canvas-title{
+      font-size:.74rem;
+      font-weight:800;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      color:var(--muted);
+    }
+    .toggle-sample{
+      display:inline-flex;
+      align-items:center;
+      gap:7px;
+      font-size:.76rem;
+      font-weight:600;
+      color:var(--muted);
+      cursor:pointer;
+      user-select:none;
+    }
+    .toggle-sample input{
+      accent-color:var(--white);
+      width:15px;
+      height:15px;
+      cursor:pointer;
+    }
+    .canvas-wrap.checker{
+      background-color:#0F1116;
+      background-image:
+        linear-gradient(45deg,#171A22 25%,transparent 25%),
+        linear-gradient(-45deg,#171A22 25%,transparent 25%),
+        linear-gradient(45deg,transparent 75%,#171A22 75%),
+        linear-gradient(-45deg,transparent 75%,#171A22 75%);
+      background-size:24px 24px;
+      background-position:0 0,0 12px,12px -12px,-12px 0;
+    }
+    .status-bar{
+      margin-top:14px;
+      padding:12px 14px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background:var(--surface-2);
+      font-size:.8rem;
+      line-height:1.45;
+      color:var(--muted);
+      display:flex;
+      align-items:flex-start;
+      gap:10px;
+    }
+    .status-dot{
+      width:9px;
+      height:9px;
+      border-radius:50%;
+      margin-top:4px;
+      flex-shrink:0;
+      background:var(--dim);
+    }
+    .status-bar.ok{border-color:rgba(248,250,252,0.28);color:var(--text)}
+    .status-bar.ok .status-dot{background:var(--white);box-shadow:0 0 10px rgba(248,250,252,0.65)}
+    .status-bar.warn{border-color:rgba(255,255,255,0.16);color:var(--text)}
+    .status-bar.warn .status-dot{background:var(--muted)}
+
+    .floodfill-box{
+      margin-top:14px;
+      padding:14px;
+      border-radius:16px;
+      background:var(--bg);
+      border:1px solid var(--border);
+    }
+    .floodfill-head{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      margin-bottom:10px;
+      font-size:.76rem;
+      font-weight:700;
+      color:var(--muted);
+    }
+    .tool-row{display:flex;flex-wrap:wrap;gap:8px}
+    .tool-btn{
+      flex:1;
+      min-width:120px;
+      padding:9px 12px;
+      border-radius:10px;
+      border:1px solid var(--border);
+      background:var(--surface-2);
+      color:var(--text);
+      font-size:.76rem;
+      font-weight:700;
+      letter-spacing:.03em;
+      text-transform:uppercase;
+      transition:all .15s;
+    }
+    .tool-btn:hover:not(:disabled){background:#232833;border-color:var(--border-hover)}
+    .tool-btn.active{
+      background:var(--white);
+      color:var(--ink);
+      border-color:var(--white);
+    }
+    .tool-btn:disabled{opacity:.38;cursor:not-allowed}
+
+    .slider-row{
+      margin-top:12px;
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-size:.76rem;
+      color:var(--muted);
+    }
+    .slider-row input[type=range]{flex:1}
+    .slider-row output{min-width:34px;text-align:right;color:var(--text);font-weight:700}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="index.html">
+        <img src="assets/logo.png" alt="Logo Twibbon" class="brand-logo">
+        <span class="brand-text">TWIBBON KITA</span>
+      </a>
+      <div class="top-actions">
+        <a class="btn-action" href="index.html">← Kembali ke Galeri</a>
+      </div>
+    </header>
+
+    <main class="editor-layout">
+      <section class="preview-pane">
+        <div class="studio">
+          <div class="canvas-header">
+            <span class="canvas-title">Pratinjau Langsung 1080 × 1080</span>
+            <label class="toggle-sample">
+              <input type="checkbox" id="sampleToggle" checked>
+              <span>Contoh foto di belakang</span>
+            </label>
+          </div>
+          <div class="canvas-wrap checker" id="canvasWrap">
+            <canvas id="previewCanvas" width="1080" height="1080" aria-label="Pratinjau bingkai twibbon kustom"></canvas>
+            <div class="empty-state" id="emptyState">
+              <div>
+                <div class="empty-icon">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                </div>
+                <strong>Unggah bingkai PNG transparan</strong>
+                <span style="font-size:.82rem;color:#94A3B8;margin-top:6px;display:block">Deteksi lubang transparan otomatis atau floodfill tersedia</span>
+              </div>
+            </div>
+          </div>
+          <div class="status-bar" id="statusBar">
+            <span class="status-dot"></span>
+            <span id="statusText">Belum ada file bingkai yang dipilih.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="controls-pane" aria-label="Panel Buat Twibbon Kustom">
+        <div class="frame-meta">
+          <div class="frame-meta-eyebrow">Studio Unggah Bingkai</div>
+          <h1>BUAT TWIBBON KUSTOM</h1>
+          <p>Unggah file bingkai PNG transparan, cek area lubang foto, lalu simpan otomatis ke perangkat Anda.</p>
+        </div>
+
+        <div class="steps" aria-label="Alur pembuatan twibbon">
+          <div class="step-pill active" id="step1"><span class="num">1</span><span>Bingkai PNG</span></div>
+          <div class="step-pill" id="step2"><span class="num">2</span><span>Detail</span></div>
+          <div class="step-pill" id="step3"><span class="num">3</span><span>Simpan</span></div>
+        </div>
+
+        <form id="createForm" novalidate>
+          <div class="control-group">
+            <div class="section-title">
+              <span>1. Unggah File Bingkai PNG</span>
+            </div>
+            <label class="upload" id="uploadDrop">
+              <span>＋ Pilih atau seret bingkai PNG ke sini</span>
+              <small>Disarankan PNG 1080 × 1080 px dengan lubang transparan (maks. 15 MB)</small>
+              <input id="frameInput" type="file" accept="image/png,image/webp,image/jpeg">
+            </label>
+
+            <div class="floodfill-box">
+              <div class="floodfill-head">
+                <span>Deteksi Lubang &amp; Floodfill</span>
+                <span id="alphaPercent">0% transparan</span>
+              </div>
+              <div class="tool-row">
+                <button type="button" class="tool-btn" id="autoFloodBtn" disabled>Lubangi Tengah</button>
+                <button type="button" class="tool-btn" id="clickFloodBtn" disabled>Klik Area (Floodfill)</button>
+                <button type="button" class="tool-btn" id="resetFrameBtn" disabled>Reset Bingkai</button>
+              </div>
+              <div class="slider-row">
+                <label for="toleranceSlider">Toleransi warna</label>
+                <input id="toleranceSlider" type="range" min="5" max="85" value="32" disabled>
+                <output id="toleranceValue">32</output>
+              </div>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="section-title"><span>2. Judul &amp; Deskripsi Singkat</span></div>
+            <div class="field">
+              <label for="judulInput">Judul Twibbon <span id="judulCount">0/60</span></label>
+              <input id="judulInput" type="text" maxlength="60" placeholder="Contoh: Seminar Nasional Teknologi 2026" required>
+            </div>
+            <div class="field">
+              <label for="deskripsiInput">Deskripsi Singkat <span id="deskripsiCount">0/160</span></label>
+              <textarea id="deskripsiInput" maxlength="160" placeholder="Contoh: Bingkai resmi peserta Seminar Nasional 2026."></textarea>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="section-title"><span>3. Simpan ke Perangkat</span></div>
+            <div class="actions-row">
+              <a class="ghost-btn" href="index.html">Batal</a>
+              <button type="submit" class="primary-btn" id="saveBtn" disabled>Simpan &amp; Buka Editor →</button>
+            </div>
+            <p class="tip">Bingkai disimpan secara lokal di IndexedDB browser Anda dan langsung siap dipakai.</p>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/antigravity-cursor.js" data-theme="mono" defer></script>
+  <script src="assets/twibbon-store.js"></script>
+  <script>
+    const W = 1080, H = 1080;
+
+    const previewCanvas = document.getElementById('previewCanvas');
+    const previewCtx = previewCanvas.getContext('2d');
+    const canvasWrap = document.getElementById('canvasWrap');
+    const emptyState = document.getElementById('emptyState');
+    const sampleToggle = document.getElementById('sampleToggle');
+    const statusBar = document.getElementById('statusBar');
+    const statusText = document.getElementById('statusText');
+
+    const frameInput = document.getElementById('frameInput');
+    const uploadDrop = document.getElementById('uploadDrop');
+    const autoFloodBtn = document.getElementById('autoFloodBtn');
+    const clickFloodBtn = document.getElementById('clickFloodBtn');
+    const resetFrameBtn = document.getElementById('resetFrameBtn');
+    const toleranceSlider = document.getElementById('toleranceSlider');
+    const toleranceValue = document.getElementById('toleranceValue');
+    const alphaPercentEl = document.getElementById('alphaPercent');
+
+    const judulInput = document.getElementById('judulInput');
+    const deskripsiInput = document.getElementById('deskripsiInput');
+    const judulCount = document.getElementById('judulCount');
+    const deskripsiCount = document.getElementById('deskripsiCount');
+    const createForm = document.getElementById('createForm');
+    const saveBtn = document.getElementById('saveBtn');
+    const toast = document.getElementById('toast');
+
+    const step1 = document.getElementById('step1');
+    const step2 = document.getElementById('step2');
+    const step3 = document.getElementById('step3');
+
+    const workCanvas = document.createElement('canvas');
+    workCanvas.width = W;
+    workCanvas.height = H;
+    const workCtx = workCanvas.getContext('2d', { willReadFrequently: true });
+
+    let originalImageData = null;
+    let hasFrame = false;
+    let clickFloodActive = false;
+    let detectedHole = null;
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(showToast.t);
+      showToast.t = setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    function updateStepIndicators() {
+      const hasTitle = judulInput.value.trim().length > 0;
+      if (!hasFrame) {
+        step1.className = 'step-pill active';
+        step2.className = 'step-pill';
+        step3.className = 'step-pill';
+        saveBtn.disabled = true;
+        return;
+      }
+      step1.className = 'step-pill done';
+      if (!hasTitle) {
+        step2.className = 'step-pill active';
+        step3.className = 'step-pill';
+      } else {
+        step2.className = 'step-pill done';
+        step3.className = 'step-pill active';
+      }
+      saveBtn.disabled = false;
+    }
+
+    function detectTransparentHole(imgData) {
+      const data = imgData.data;
+      const total = W * H;
+      const isTransparent = new Uint8Array(total);
+      let transparentCount = 0;
+
+      for (let i = 0; i < total; i++) {
+        if (data[i * 4 + 3] < 200) {
+          isTransparent[i] = 1;
+          transparentCount++;
+        }
+      }
+
+      if (transparentCount === 0) {
+        return { transparentCount: 0, ratio: 0, interiorCount: 0, bounds: null };
+      }
+
+      const outer = new Uint8Array(total);
+      const queue = new Int32Array(total);
+      let head = 0, tail = 0;
+
+      function pushOuter(px, py) {
+        const idx = py * W + px;
+        if (!isTransparent[idx] || outer[idx]) return;
+        outer[idx] = 1;
+        queue[tail++] = idx;
+      }
+
+      for (let x = 0; x < W; x++) {
+        pushOuter(x, 0);
+        pushOuter(x, H - 1);
+      }
+      for (let y = 1; y < H - 1; y++) {
+        pushOuter(0, y);
+        pushOuter(W - 1, y);
+      }
+
+      while (head < tail) {
+        const idx = queue[head++];
+        const px = idx % W;
+        const py = (idx / W) | 0;
+        if (px > 0) pushOuter(px - 1, py);
+        if (px < W - 1) pushOuter(px + 1, py);
+        if (py > 0) pushOuter(px, py - 1);
+        if (py < H - 1) pushOuter(px, py + 1);
+      }
+
+      let minX = W, minY = H, maxX = -1, maxY = -1;
+      let interiorCount = 0;
+
+      for (let y = 0; y < H; y++) {
+        const row = y * W;
+        for (let x = 0; x < W; x++) {
+          const idx = row + x;
+          if (isTransparent[idx] && !outer[idx]) {
+            interiorCount++;
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+            if (y < minY) minY = y;
+            if (y > maxY) maxY = y;
+          }
+        }
+      }
+
+      if (interiorCount === 0) {
+        for (let y = 0; y < H; y++) {
+          const row = y * W;
+          for (let x = 0; x < W; x++) {
+            if (isTransparent[row + x]) {
+              if (x < minX) minX = x;
+              if (x > maxX) maxX = x;
+              if (y < minY) minY = y;
+              if (y > maxY) maxY = y;
+            }
+          }
+        }
+      }
+
+      const bounds = maxX >= minX
+        ? { x: minX, y: minY, w: maxX - minX + 1, h: maxY - minY + 1 }
+        : null;
+
+      return {
+        transparentCount,
+        ratio: transparentCount / total,
+        interiorCount,
+        bounds
+      };
+    }
+
+    function refreshAnalysisAndPreview() {
+      const imgData = workCtx.getImageData(0, 0, W, H);
+      detectedHole = detectTransparentHole(imgData);
+      const pct = Math.round(detectedHole.ratio * 100);
+      alphaPercentEl.textContent = pct + '% transparan';
+
+      if (detectedHole.transparentCount === 0) {
+        statusBar.className = 'status-bar warn';
+        statusText.textContent = 'Bingkai ini belum memiliki area transparan (0%). Klik "Lubangi Tengah" atau aktifkan "Klik Area (Floodfill)" untuk melubangi area foto.';
+      } else if (detectedHole.interiorCount > 0) {
+        statusBar.className = 'status-bar ok';
+        statusText.textContent = 'Lubang transparan interior terdeteksi otomatis (' + detectedHole.bounds.w + ' × ' + detectedHole.bounds.h + ' px). Siap digunakan!';
+      } else {
+        statusBar.className = 'status-bar ok';
+        statusText.textContent = 'Area transparan bingkai terdeteksi (' + pct + '% kanvas). Pratinjau siap disimpan.';
+      }
+
+      renderPreview();
+    }
+
+    function drawSamplePortrait(ctx, bounds) {
+      const cx = bounds ? bounds.x + bounds.w / 2 : W / 2;
+      const cy = bounds ? bounds.y + bounds.h / 2 : H / 2;
+      const size = bounds ? Math.max(bounds.w, bounds.h) : W * 0.72;
+
+      ctx.save();
+      const grad = ctx.createLinearGradient(0, cy - size / 2, 0, cy + size / 2);
+      grad.addColorStop(0, '#272D38');
+      grad.addColorStop(1, '#0B0D10');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      const headR = size * 0.16;
+      const headY = cy - size * 0.08;
+      ctx.fillStyle = '#E2E8F0';
+      ctx.beginPath();
+      ctx.arc(cx, headY, headR, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.ellipse(cx, cy + size * 0.34, size * 0.30, size * 0.28, 0, Math.PI, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function renderPreview() {
+      previewCtx.clearRect(0, 0, W, H);
+      if (!hasFrame) return;
+
+      if (sampleToggle.checked) {
+        drawSamplePortrait(previewCtx, detectedHole && detectedHole.bounds);
+      }
+
+      previewCtx.drawImage(workCanvas, 0, 0, W, H);
+    }
+
+    function floodFillAt(startX, startY, tolerance) {
+      const sx = Math.max(0, Math.min(W - 1, Math.round(startX)));
+      const sy = Math.max(0, Math.min(H - 1, Math.round(startY)));
+
+      const imgData = workCtx.getImageData(0, 0, W, H);
+      const data = imgData.data;
+      const seedPos = (sy * W + sx) * 4;
+      const r0 = data[seedPos];
+      const g0 = data[seedPos + 1];
+      const b0 = data[seedPos + 2];
+      const a0 = data[seedPos + 3];
+
+      if (a0 < 25) {
+        showToast('Area tersebut sudah transparan.');
+        return false;
+      }
+
+      const seen = new Uint8Array(W * H);
+      const queue = new Int32Array(W * H);
+      let head = 0, tail = 0;
+
+      function matches(idx) {
+        const p = idx * 4;
+        if (data[p + 3] < 25) return false;
+        return (
+          Math.abs(data[p] - r0) <= tolerance &&
+          Math.abs(data[p + 1] - g0) <= tolerance &&
+          Math.abs(data[p + 2] - b0) <= tolerance
+        );
+      }
+
+      const startIdx = sy * W + sx;
+      seen[startIdx] = 1;
+      queue[tail++] = startIdx;
+
+      let erased = 0;
+      while (head < tail) {
+        const idx = queue[head++];
+        data[idx * 4 + 3] = 0;
+        erased++;
+
+        const px = idx % W;
+        const py = (idx / W) | 0;
+
+        if (px > 0) {
+          const n = idx - 1;
+          if (!seen[n] && matches(n)) { seen[n] = 1; queue[tail++] = n; }
+        }
+        if (px < W - 1) {
+          const n = idx + 1;
+          if (!seen[n] && matches(n)) { seen[n] = 1; queue[tail++] = n; }
+        }
+        if (py > 0) {
+          const n = idx - W;
+          if (!seen[n] && matches(n)) { seen[n] = 1; queue[tail++] = n; }
+        }
+        if (py < H - 1) {
+          const n = idx + W;
+          if (!seen[n] && matches(n)) { seen[n] = 1; queue[tail++] = n; }
+        }
+      }
+
+      workCtx.putImageData(imgData, 0, 0);
+      refreshAnalysisAndPreview();
+      showToast('Floodfill berhasil melubangi ' + erased.toLocaleString('id-ID') + ' piksel.');
+      return true;
+    }
+
+    function findSmartCenterSeed() {
+      const imgData = workCtx.getImageData(0, 0, W, H);
+      const data = imgData.data;
+      const candidates = [
+        [W / 2, H / 2],
+        [W / 2, H * 0.42],
+        [W / 2, H * 0.48],
+        [W / 2, H * 0.56]
+      ];
+      for (const [cx, cy] of candidates) {
+        const px = Math.round(cx);
+        const py = Math.round(cy);
+        if (data[(py * W + px) * 4 + 3] >= 25) {
+          return { x: px, y: py };
+        }
+      }
+      return { x: W / 2, y: H / 2 };
+    }
+
+    function loadFrameFile(file) {
+      if (!file) return;
+      if (!/^image\/(png|webp|jpeg)$/.test(file.type)) {
+        showToast('Gunakan file gambar PNG, WebP, atau JPG.');
+        return;
+      }
+      if (file.size > 15 * 1024 * 1024) {
+        showToast('Ukuran bingkai maksimal 15 MB.');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          workCtx.clearRect(0, 0, W, H);
+          const scale = Math.min(W / img.width, H / img.height);
+          const dw = img.width * scale;
+          const dh = img.height * scale;
+          const dx = (W - dw) / 2;
+          const dy = (H - dh) / 2;
+          workCtx.drawImage(img, dx, dy, dw, dh);
+
+          originalImageData = workCtx.getImageData(0, 0, W, H);
+          hasFrame = true;
+          emptyState.classList.add('hidden');
+          autoFloodBtn.disabled = false;
+          clickFloodBtn.disabled = false;
+          resetFrameBtn.disabled = false;
+          toleranceSlider.disabled = false;
+
+          if (!judulInput.value.trim()) {
+            const cleanName = file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').trim();
+            judulInput.value = cleanName.slice(0, 60);
+            judulCount.textContent = judulInput.value.length + '/60';
+          }
+
+          refreshAnalysisAndPreview();
+          updateStepIndicators();
+          showToast('Bingkai berhasil dimuat.');
+        };
+        img.onerror = () => showToast('File gambar tidak dapat dibaca.');
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    frameInput.addEventListener('change', (e) => loadFrameFile(e.target.files[0]));
+
+    uploadDrop.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      uploadDrop.classList.add('dragover');
+    });
+    uploadDrop.addEventListener('dragleave', () => uploadDrop.classList.remove('dragover'));
+    uploadDrop.addEventListener('drop', (e) => {
+      e.preventDefault();
+      uploadDrop.classList.remove('dragover');
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+        loadFrameFile(e.dataTransfer.files[0]);
+      }
+    });
+
+    sampleToggle.addEventListener('change', renderPreview);
+
+    toleranceSlider.addEventListener('input', () => {
+      toleranceValue.textContent = toleranceSlider.value;
+    });
+
+    autoFloodBtn.addEventListener('click', () => {
+      if (!hasFrame) return;
+      const seed = findSmartCenterSeed();
+      floodFillAt(seed.x, seed.y, Number(toleranceSlider.value));
+    });
+
+    clickFloodBtn.addEventListener('click', () => {
+      if (!hasFrame) return;
+      clickFloodActive = !clickFloodActive;
+      clickFloodBtn.classList.toggle('active', clickFloodActive);
+      canvasWrap.classList.toggle('floodfill-cursor', clickFloodActive);
+      if (clickFloodActive) {
+        showToast('Mode klik aktif: klik area pada pratinjau untuk melubangi.');
+      }
+    });
+
+    previewCanvas.addEventListener('click', (e) => {
+      if (!hasFrame || !clickFloodActive) return;
+      const rect = previewCanvas.getBoundingClientRect();
+      const px = (e.clientX - rect.left) * W / rect.width;
+      const py = (e.clientY - rect.top) * H / rect.height;
+      floodFillAt(px, py, Number(toleranceSlider.value));
+    });
+
+    resetFrameBtn.addEventListener('click', () => {
+      if (!originalImageData) return;
+      workCtx.putImageData(originalImageData, 0, 0);
+      refreshAnalysisAndPreview();
+      showToast('Bingkai dikembalikan ke file asli.');
+    });
+
+    judulInput.addEventListener('input', () => {
+      judulCount.textContent = judulInput.value.length + '/60';
+      updateStepIndicators();
+    });
+
+    deskripsiInput.addEventListener('input', () => {
+      deskripsiCount.textContent = deskripsiInput.value.length + '/160';
+    });
+
+    createForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!hasFrame) {
+        showToast('Unggah file bingkai PNG terlebih dahulu.');
+        return;
+      }
+      const judul = judulInput.value.trim();
+      if (!judul) {
+        showToast('Judul twibbon wajib diisi.');
+        judulInput.focus();
+        return;
+      }
+
+      if (detectedHole && detectedHole.transparentCount === 0) {
+        showToast('Area lubang belum transparan. Klik "Lubangi Tengah" atau area pada pratinjau.');
+        return;
+      }
+
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'Menyimpan...';
+
+      try {
+        const dataUrl = workCanvas.toDataURL('image/png');
+        const saved = await window.TwibbonStore.saveTwibbon({
+          judul,
+          deskripsi: deskripsiInput.value.trim(),
+          dataUrl
+        });
+        showToast('Twibbon tersimpan! Membuka editor...');
+        setTimeout(() => {
+          window.location.href = 'editor.html?id=' + encodeURIComponent(saved.id);
+        }, 350);
+      } catch (err) {
+        console.error(err);
+        showToast(err.message || 'Gagal menyimpan ke IndexedDB.');
+        saveBtn.disabled = false;
+        saveBtn.textContent = 'Simpan & Buka Editor →';
+      }
+    });
+
+    updateStepIndicators();
+  </script>
+</body>
+</html>

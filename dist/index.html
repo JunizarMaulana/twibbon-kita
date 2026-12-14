@@ -3,327 +3,613 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Pusat twibbon generator resmi — pilih desain, unggah foto, dan unduh hasilnya secara instan.">
-  <title>Pilih Twibbon — Twibbon Kita</title>
+  <meta name="description" content="Pusat twibbon generator editorial — pilih desain resmi atau unggah bingkai PNG kustom, atur foto presisi, dan unduh PNG HD instan.">
+  <title>Twibbon Kita — Studio Bingkai Foto Editorial</title>
+  <link rel="icon" type="image/png" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/editorial.css">
   <style>
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{
-      margin:0;
-      min-height:100vh;
-      color:#f1f5f9;
-      font-family:'Inter',ui-sans-serif,system-ui,-apple-system,sans-serif;
-      background:radial-gradient(circle at 12% 10%,rgba(139,92,246,.25),transparent 30%),
-                 radial-gradient(circle at 88% 85%,rgba(6,182,212,.2),transparent 32%),
-                 #070a14;
-      overflow-x:hidden;
+    /* Hero Editorial 2-Kolom */
+    .hero{
+      display:grid;
+      grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);
+      gap:48px;
+      align-items:center;
+      padding:56px 0 48px;
     }
-    body:before{
-      content:"";
-      position:fixed;
-      inset:0;
-      pointer-events:none;
-      background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
-                       linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
-      background-size:64px 64px;
-      mask-image:linear-gradient(to bottom,black,transparent 90%);
+    .hero-eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:6px 12px;
+      border:1px solid var(--border);
+      border-radius:999px;
+      background:var(--surface);
+      color:var(--muted);
+      font-size:.72rem;
+      font-weight:700;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      margin-bottom:20px;
     }
-    .wrap{
-      position:relative;
-      width:min(1180px,calc(100% - 32px));
-      margin:auto;
-      padding:28px 0 80px;
+    .hero-dot{
+      width:7px;
+      height:7px;
+      border-radius:50%;
+      background:var(--white);
     }
-    .top{
+    .hero h1{
+      margin:0 0 20px;
+      font-family:var(--font-display);
+      font-size:clamp(3.6rem,7.6vw,6.4rem);
+      line-height:.92;
+      letter-spacing:.015em;
+      text-transform:uppercase;
+      color:var(--text);
+    }
+    .hero h1 span{
+      display:block;
+      color:var(--muted);
+    }
+    .hero-sub{
+      margin:0 0 32px;
+      max-width:520px;
+      color:var(--muted);
+      font-size:1rem;
+      line-height:1.68;
+    }
+    .hero-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:14px;
+    }
+
+    /* Mockup Visual Twibbon Editorial (Sisi Kanan Hero) */
+    .hero-mockup{
+      background:var(--surface);
+      border:1px solid var(--border);
+      border-radius:24px;
+      padding:20px;
+      box-shadow:0 28px 70px rgba(0,0,0,0.6);
+    }
+    .mockup-head{
       display:flex;
       align-items:center;
       justify-content:space-between;
-      margin-bottom:60px;
+      margin-bottom:14px;
+      font-size:.72rem;
+      font-weight:700;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      color:var(--muted);
     }
-    .brand{
-      display:flex;
-      align-items:center;
-      gap:12px;
-      font-weight:900;
-      font-size:1.2rem;
-      letter-spacing:-.03em;
-      color:#fff;
-      text-decoration:none;
+    .mockup-pill{
+      padding:4px 10px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background:var(--surface-2);
+      color:var(--text);
+      font-size:.66rem;
     }
-    .mark{
+    .mockup-stage{
+      position:relative;
+      aspect-ratio:1;
+      border-radius:18px;
+      background:#090B0E;
+      border:1px solid var(--border);
+      overflow:hidden;
       display:grid;
       place-items:center;
-      width:44px;
-      height:44px;
-      border-radius:14px;
-      color:#070a14;
-      background:linear-gradient(135deg,#c084fc,#38bdf8);
-      box-shadow:0 10px 30px rgba(139,92,246,.4);
-      font-weight:900;
     }
-    .badge{
-      padding:8px 16px;
-      border:1px solid rgba(255,255,255,.1);
-      border-radius:999px;
-      background:rgba(15,23,42,.7);
-      backdrop-filter:blur(12px);
-      font-size:.78rem;
-      color:#cbd5e1;
-      font-weight:600;
-      box-shadow:0 8px 24px rgba(0,0,0,.3);
+    .mockup-stage:before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background-image:linear-gradient(rgba(255,255,255,0.035) 1px,transparent 1px),
+                       linear-gradient(90deg,rgba(255,255,255,0.035) 1px,transparent 1px);
+      background-size:28px 28px;
     }
-    .hero{
-      text-align:center;
-      max-width:780px;
-      margin:0 auto 40px;
+    .mockup-frame{
+      position:relative;
+      width:78%;
+      aspect-ratio:1;
+      border-radius:22px;
+      border:1.5px solid rgba(255,255,255,0.22);
+      background:linear-gradient(155deg,#1A1E26,#0B0D10);
+      padding:20px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:space-between;
+      box-shadow:0 20px 50px rgba(0,0,0,0.65);
     }
-    .eyebrow{
-      color:#38bdf8;
-      font-size:.78rem;
-      font-weight:850;
-      letter-spacing:.18em;
+    .mockup-hole{
+      width:74%;
+      aspect-ratio:1;
+      border-radius:50%;
+      border:2px solid var(--white);
+      background:radial-gradient(circle at 50% 32%,#2B313D,#0E1116 74%);
+      position:relative;
+      overflow:hidden;
+      margin-top:4px;
+    }
+    .mockup-head-sil{
+      position:absolute;
+      left:50%;
+      top:26%;
+      transform:translateX(-50%);
+      width:34%;
+      aspect-ratio:1;
+      border-radius:50%;
+      background:#E2E8F0;
+    }
+    .mockup-body-sil{
+      position:absolute;
+      left:50%;
+      bottom:-16%;
+      transform:translateX(-50%);
+      width:68%;
+      height:48%;
+      border-radius:50% 50% 0 0;
+      background:#CBD5E1;
+    }
+    .mockup-caption{
+      width:100%;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding-top:10px;
+      border-top:1px solid var(--border);
+      font-size:.66rem;
+      font-weight:700;
+      letter-spacing:.12em;
       text-transform:uppercase;
-      margin-bottom:12px;
+      color:var(--text);
     }
-    .hero h1{
-      margin:0 0 16px;
-      font-size:clamp(2.6rem,6.5vw,5rem);
-      line-height:.95;
-      letter-spacing:-.05em;
+    .mockup-caption span:last-child{color:var(--muted)}
+    .mockup-foot{
+      margin-top:14px;
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:8px;
     }
-    .hero h1 span{
-      color:transparent;
-      background:linear-gradient(100deg,#c084fc,#38bdf8 52%,#818cf8);
-      background-clip:text;
-      -webkit-background-clip:text;
+    .mockup-stat{
+      padding:10px 8px;
+      border-radius:12px;
+      background:var(--surface-2);
+      border:1px solid var(--border);
+      text-align:center;
+      font-size:.68rem;
+      font-weight:700;
+      letter-spacing:.06em;
+      text-transform:uppercase;
+      color:var(--muted);
     }
-    .hero p{
-      margin:0 auto;
-      max-width:620px;
-      color:#94a3b8;
-      line-height:1.7;
-      font-size:1.02rem;
+    .mockup-stat strong{
+      display:block;
+      color:var(--text);
+      font-size:.78rem;
+      margin-bottom:2px;
     }
-    
-    /* Search & Filter Toolbar */
+
+    /* Strip Statistik 4 Kolom */
+    .stats-strip{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      background:var(--surface);
+      border:1px solid var(--border);
+      border-radius:20px;
+      overflow:hidden;
+      margin-bottom:72px;
+    }
+    .stat-item{
+      padding:24px 22px;
+      border-right:1px solid var(--border);
+    }
+    .stat-item:last-child{border-right:none}
+    .stat-val{
+      font-family:var(--font-display);
+      font-size:1.55rem;
+      letter-spacing:.03em;
+      text-transform:uppercase;
+      color:var(--text);
+      margin-bottom:4px;
+    }
+    .stat-desc{
+      font-size:.82rem;
+      color:var(--muted);
+      line-height:1.45;
+    }
+
+    /* Section Header */
+    .sec-head{
+      display:flex;
+      flex-wrap:wrap;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:22px;
+    }
+    .sec-eyebrow{
+      font-size:.72rem;
+      font-weight:700;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+      color:var(--muted);
+      margin-bottom:6px;
+    }
+    .sec-title{
+      margin:0;
+      font-family:var(--font-display);
+      font-size:clamp(2.1rem,4vw,3rem);
+      letter-spacing:.02em;
+      text-transform:uppercase;
+      line-height:.98;
+    }
+
+    /* Toolbar Pencarian & Filter */
     .toolbar{
       display:flex;
       flex-wrap:wrap;
-      gap:16px;
+      gap:14px;
       align-items:center;
       justify-content:space-between;
-      margin:0 0 40px;
-      padding:16px 22px;
-      border:1px solid rgba(255,255,255,.08);
-      border-radius:24px;
-      background:rgba(15,23,42,.75);
-      backdrop-filter:blur(20px);
-      box-shadow:0 20px 50px rgba(0,0,0,.4);
+      margin:0 0 28px;
+      padding:14px 16px;
+      border:1px solid var(--border);
+      border-radius:18px;
+      background:var(--surface);
     }
     .search-box{
       position:relative;
       flex:1;
-      min-width:260px;
+      min-width:240px;
     }
     .search-box input{
       width:100%;
-      padding:12px 16px 12px 44px;
-      border:1px solid rgba(255,255,255,.1);
-      border-radius:14px;
-      background:rgba(255,255,255,.03);
-      color:#fff;
-      font-size:.92rem;
+      padding:11px 16px 11px 42px;
+      border:1px solid var(--border);
+      border-radius:12px;
+      background:var(--bg);
+      color:var(--text);
+      font-size:.88rem;
       outline:none;
-      transition:all .2s;
+      transition:border-color .16s,box-shadow .16s;
     }
     .search-box input:focus{
-      border-color:#8b5cf6;
-      background:rgba(255,255,255,.06);
-      box-shadow:0 0 0 4px rgba(139,92,246,.2);
+      border-color:rgba(255,255,255,0.3);
+      box-shadow:0 0 0 3px rgba(255,255,255,0.07);
     }
+    .search-box input::placeholder{color:var(--dim)}
     .search-icon{
       position:absolute;
-      left:15px;
+      left:14px;
       top:50%;
       transform:translateY(-50%);
-      width:18px;
-      height:18px;
-      color:#64748b;
+      width:17px;
+      height:17px;
+      color:var(--muted);
       pointer-events:none;
     }
-    .filters{
-      display:flex;
-      flex-wrap:wrap;
-      gap:8px;
-    }
+    .filters{display:flex;flex-wrap:wrap;gap:8px}
     .filter-btn{
-      padding:9px 18px;
-      border:1px solid rgba(255,255,255,.08);
+      padding:9px 16px;
+      border:1px solid var(--border);
       border-radius:999px;
-      background:rgba(255,255,255,.03);
-      color:#94a3b8;
-      font-size:.84rem;
+      background:var(--bg);
+      color:var(--muted);
+      font-size:.76rem;
       font-weight:700;
-      cursor:pointer;
-      transition:all .2s;
+      letter-spacing:.04em;
+      text-transform:uppercase;
+      transition:all .16s;
     }
-    .filter-btn:hover{
-      background:rgba(255,255,255,.08);
-      color:#fff;
-    }
+    .filter-btn:hover{border-color:var(--border-hover);color:var(--text)}
     .filter-btn.active{
-      background:linear-gradient(135deg,#7c3aed,#2563eb);
-      border-color:transparent;
-      color:#fff;
-      box-shadow:0 6px 20px rgba(124,58,237,.35);
+      background:var(--white);
+      border-color:var(--white);
+      color:var(--ink);
     }
 
-    /* Card Grid */
+    /* Grid Koleksi Twibbon 3 Kolom */
     .grid{
       display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(340px,1fr));
-      gap:30px;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:24px;
+      margin-bottom:76px;
     }
     .card{
-      position:relative;
-      min-height:480px;
+      display:flex;
+      flex-direction:column;
+      background:var(--surface);
+      border:1px solid var(--border);
+      border-radius:22px;
       overflow:hidden;
-      border:1px solid rgba(255,255,255,.12);
-      border-radius:28px;
-      color:white;
+      color:var(--text);
       text-decoration:none;
-      background:rgba(15,23,42,.65);
-      backdrop-filter:blur(16px);
-      box-shadow:0 24px 60px rgba(0,0,0,.5);
-      transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s;
+      transition:transform .24s ease,border-color .24s ease,background .24s ease;
     }
     .card:hover{
-      transform:translateY(-8px);
-      border-color:rgba(139,92,246,.6);
-      box-shadow:0 35px 80px rgba(139,92,246,.3);
+      transform:translateY(-4px);
+      background:var(--surface-2);
+      border-color:var(--border-hover);
     }
-    .card.hidden{
-      display:none;
+    .card.hidden{display:none}
+    .card-media{
+      position:relative;
+      aspect-ratio:1;
+      overflow:hidden;
+      background:#090B0E;
+      border-bottom:1px solid var(--border);
     }
-    .art{
-      position:absolute;
-      inset:0;
-      background-position:center;
-      background-size:cover;
-      transition:transform .6s cubic-bezier(.2,.8,.2,1);
-      z-index:0;
+    .card-media.checker{
+      background-color:#0F1116;
+      background-image:
+        linear-gradient(45deg,#171A22 25%,transparent 25%),
+        linear-gradient(-45deg,#171A22 25%,transparent 25%),
+        linear-gradient(45deg,transparent 75%,#171A22 75%),
+        linear-gradient(-45deg,transparent 75%,#171A22 75%);
+      background-size:24px 24px;
+      background-position:0 0,0 12px,12px -12px,-12px 0;
     }
-    .card:hover .art{
-      transform:scale(1.04);
+    .card-media img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      transition:transform .38s ease;
     }
-    .mubes .art{
-      background-image:linear-gradient(to top,#070a14 15%,rgba(7,10,20,.8) 60%,transparent),url('assets/mubes-himasti-2026.png');
+    .card:hover .card-media img{transform:scale(1.03)}
+
+    .card-body{
+      flex:1;
+      display:flex;
+      flex-direction:column;
+      padding:20px;
     }
-    .dad .art{
-      background-image:linear-gradient(to top,#070a14 15%,rgba(7,10,20,.8) 60%,transparent),url('assets/dad-reference.png');
+    .card-tag{
+      font-size:.69rem;
+      font-weight:700;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      color:var(--muted);
+      margin-bottom:8px;
     }
-    .content{
-      position:absolute;
-      left:0;
-      right:0;
-      bottom:0;
-      padding:32px;
-      z-index:1;
-      background:linear-gradient(to top,rgba(7,10,20,.95) 40%,rgba(7,10,20,.6) 80%,transparent);
+    .card-title{
+      margin:0 0 8px;
+      font-family:var(--font-display);
+      font-size:1.55rem;
+      letter-spacing:.02em;
+      text-transform:uppercase;
+      line-height:1.05;
+      color:var(--text);
     }
-    .tag{
-      display:inline-flex;
-      padding:6px 14px;
-      border-radius:999px;
-      background:rgba(255,255,255,.1);
-      backdrop-filter:blur(10px);
-      font-size:.74rem;
+    .card-desc{
+      margin:0 0 20px;
+      color:var(--muted);
+      font-size:.86rem;
+      line-height:1.55;
+      flex:1;
+    }
+    .card-foot{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      padding-top:14px;
+      border-top:1px solid var(--border);
+    }
+    .card-cta-label{
+      font-size:.76rem;
       font-weight:800;
       letter-spacing:.08em;
-      color:#e2e8f0;
-      border:1px solid rgba(255,255,255,.15);
+      text-transform:uppercase;
+      color:var(--text);
     }
-    .content h2{
-      margin:14px 0 8px;
-      font-size:clamp(1.8rem,3vw,2.3rem);
-      letter-spacing:-.04em;
-    }
-    .content p{
-      margin:0 0 22px;
-      color:#94a3b8;
-      line-height:1.6;
-      font-size:.92rem;
-    }
-    .choose{
-      display:inline-flex;
-      align-items:center;
-      gap:10px;
-      font-weight:850;
-      font-size:.92rem;
-      color:#38bdf8;
-    }
-    .choose b{
+    .arrow-circle{
       display:grid;
       place-items:center;
-      width:34px;
-      height:34px;
+      width:38px;
+      height:38px;
       border-radius:50%;
-      background:linear-gradient(135deg,#38bdf8,#818cf8);
-      color:#070a14;
-      transition:transform .2s;
+      background:var(--white);
+      color:var(--ink);
+      font-size:1rem;
+      font-weight:800;
+      flex-shrink:0;
+      text-decoration:none;
+      transition:transform .18s ease,background .18s ease;
     }
-    .card:hover .choose b{
-      transform:translateX(5px);
+    .card:hover .arrow-circle{transform:translate(2px,-2px)}
+
+    .custom-actions{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      width:100%;
     }
+    .btn-use{
+      flex:1;
+      display:inline-flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      padding:6px 6px 6px 14px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background:var(--bg);
+      color:var(--text);
+      font-size:.76rem;
+      font-weight:800;
+      letter-spacing:.07em;
+      text-transform:uppercase;
+      text-decoration:none;
+      transition:border-color .16s,background .16s;
+    }
+    .btn-use:hover{border-color:var(--white);background:var(--surface-2)}
+    .btn-use .arrow-circle{width:32px;height:32px;font-size:.9rem}
+    .btn-delete{
+      padding:10px 14px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background:transparent;
+      color:var(--muted);
+      font-size:.74rem;
+      font-weight:700;
+      letter-spacing:.06em;
+      text-transform:uppercase;
+      transition:background .16s,color .16s,border-color .16s;
+    }
+    .btn-delete:hover{
+      background:var(--surface-2);
+      border-color:rgba(255,255,255,0.28);
+      color:var(--text);
+    }
+
     .no-results{
       grid-column:1/-1;
       text-align:center;
-      padding:70px 20px;
-      color:#64748b;
-      font-size:1.05rem;
+      padding:56px 20px;
+      border:1px dashed var(--border);
+      border-radius:20px;
+      background:var(--surface);
+      color:var(--muted);
+      font-size:.94rem;
       display:none;
     }
-    .no-results.show{
-      display:block;
+    .no-results.show{display:block}
+
+    /* Cara Kerja 4 Langkah Horizontal */
+    .how-section{margin-bottom:76px}
+    .steps-grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      background:var(--surface);
+      border:1px solid var(--border);
+      border-radius:22px;
+      overflow:hidden;
     }
-    .foot{
-      text-align:center;
-      margin-top:50px;
-      color:#64748b;
-      font-size:.82rem;
+    .how-card{
+      position:relative;
+      padding:26px 24px;
+      border-right:1px solid var(--border);
     }
-    .whatsapp{
-      position:fixed;
-      right:24px;
-      bottom:24px;
-      z-index:10;
+    .how-card:last-child{border-right:none}
+    .how-arrow{
+      position:absolute;
+      right:-13px;
+      top:26px;
+      z-index:2;
       display:grid;
       place-items:center;
-      width:56px;
-      height:56px;
+      width:26px;
+      height:26px;
       border-radius:50%;
-      color:#fff;
-      background:#25d366;
-      box-shadow:0 14px 35px rgba(37,211,102,.4);
-      transition:transform .2s;
+      background:var(--surface-2);
+      border:1px solid var(--border);
+      color:var(--muted);
+      font-size:.74rem;
+      font-weight:800;
     }
-    .whatsapp:hover{
-      transform:scale(1.1);
+    .how-card:last-child .how-arrow{display:none}
+    .how-num{
+      display:inline-block;
+      font-family:var(--font-display);
+      font-size:1.35rem;
+      letter-spacing:.05em;
+      color:var(--muted);
+      margin-bottom:14px;
     }
-    .whatsapp svg{
-      width:28px;
-      fill:currentColor;
+    .how-card h3{
+      margin:0 0 8px;
+      font-family:var(--font-display);
+      font-size:1.25rem;
+      letter-spacing:.03em;
+      text-transform:uppercase;
+      color:var(--text);
     }
-    @media(max-width:760px){
-      .top{margin-bottom:30px}
-      .badge{display:none}
-      .toolbar{padding:14px;gap:12px}
-      .grid{grid-template-columns:1fr;gap:20px}
-      .card{min-height:430px}
-      .hero h1{font-size:3rem}
+    .how-card p{
+      margin:0;
+      color:var(--muted);
+      font-size:.83rem;
+      line-height:1.55;
+    }
+
+    /* Footer Editorial */
+    .editorial-footer{
+      background:var(--surface);
+      border:1px solid var(--border);
+      border-radius:28px;
+      padding:52px 36px;
+      text-align:center;
+      margin-bottom:32px;
+    }
+    .editorial-footer h2{
+      margin:0 0 14px;
+      font-family:var(--font-display);
+      font-size:clamp(2.2rem,5vw,3.8rem);
+      letter-spacing:.02em;
+      text-transform:uppercase;
+      line-height:.96;
+    }
+    .editorial-footer p{
+      margin:0 auto 28px;
+      max-width:520px;
+      color:var(--muted);
+      font-size:.94rem;
+      line-height:1.6;
+    }
+    .foot-meta{
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:18px 0 42px;
+      border-top:1px solid var(--border);
+      color:var(--dim);
+      font-size:.8rem;
+    }
+
+    .whatsapp{
+      position:fixed;
+      right:22px;
+      bottom:22px;
+      z-index:28;
+      display:grid;
+      place-items:center;
+      width:50px;
+      height:50px;
+      border-radius:50%;
+      color:var(--ink);
+      background:var(--white);
+      border:1px solid var(--white);
+      box-shadow:0 12px 30px rgba(0,0,0,0.55);
+      transition:transform .18s;
+    }
+    .whatsapp:hover{transform:scale(1.08)}
+    .whatsapp svg{width:24px;fill:currentColor}
+
+    @media(max-width:1024px){
+      .hero{grid-template-columns:1fr;gap:32px;padding:36px 0}
+      .hero-mockup{max-width:480px}
+      .stats-strip{grid-template-columns:repeat(2,1fr)}
+      .stat-item:nth-child(2){border-right:none}
+      .stat-item:nth-child(1),.stat-item:nth-child(2){border-bottom:1px solid var(--border)}
+      .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .steps-grid{grid-template-columns:repeat(2,1fr)}
+      .how-card:nth-child(2){border-right:none}
+      .how-card:nth-child(1),.how-card:nth-child(2){border-bottom:1px solid var(--border)}
+      .how-card:nth-child(2) .how-arrow{display:none}
+    }
+    @media(max-width:640px){
+      .stats-strip,.grid,.steps-grid{grid-template-columns:1fr}
+      .stat-item,.how-card{border-right:none;border-bottom:1px solid var(--border)}
+      .stat-item:last-child,.how-card:last-child{border-bottom:none}
+      .how-arrow{display:none}
+      .editorial-footer{padding:36px 20px}
     }
   </style>
 </head>
@@ -331,76 +617,193 @@
   <div class="wrap">
     <header class="top">
       <a class="brand" href="index.html">
-        <span class="mark">T</span> Twibbon Kita
+        <img src="assets/logo.png" alt="Logo Twibbon" class="brand-logo">
+        <span class="brand-text">TWIBBON KITA</span>
       </a>
-      <div class="badge">✨ Twibbon Generator Resmi</div>
+      <div class="top-actions">
+        <a class="nav-cta" href="create.html">+ BUAT TWIBBON</a>
+      </div>
     </header>
 
     <section class="hero">
-      <div class="eyebrow">Pilih desain terbaikmu</div>
-      <h1>Satu foto, <span>dua cerita.</span></h1>
-      <p>Pilih twibbon resmi yang ingin digunakan. Setiap desain dilengkapi editor interaktif untuk mengatur posisi, ukuran, dan rotasi foto secara presisi.</p>
+      <div>
+        <div class="hero-eyebrow"><span class="hero-dot"></span> Studio Bingkai Digital · Tanpa Login</div>
+        <h1>BINGKAI FOTO <span>TWIBBON KITA</span></h1>
+        <p class="hero-sub">Pilih bingkai resmi atau unggah desain PNG transparan milikmu sendiri. Atur posisi, zoom, dan rotasi foto secara presisi langsung di perangkat tanpa watermark.</p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#koleksi">JELAJAHI BINGKAI ↓</a>
+          <a class="btn-secondary" href="create.html">+ UNGGAH BINGKAI</a>
+        </div>
+      </div>
+
+      <aside class="hero-mockup" aria-label="Pratinjau mockup studio twibbon">
+        <div class="mockup-head">
+          <span>PREVIEW STUDIO</span>
+          <span class="mockup-pill">1080 × 1080 PX</span>
+        </div>
+        <div class="mockup-stage">
+          <div class="mockup-frame">
+            <div class="mockup-hole">
+              <div class="mockup-head-sil"></div>
+              <div class="mockup-body-sil"></div>
+            </div>
+            <div class="mockup-caption">
+              <span>TWIBBON KITA</span>
+              <span>PNG HD</span>
+            </div>
+          </div>
+        </div>
+        <div class="mockup-foot">
+          <div class="mockup-stat"><strong>100%</strong>Zoom</div>
+          <div class="mockup-stat"><strong>0°</strong>Putar</div>
+          <div class="mockup-stat"><strong>HD</strong>Ekspor</div>
+        </div>
+      </aside>
     </section>
 
-    <!-- Search & Category Toolbar -->
-    <div class="toolbar">
-      <div class="search-box">
-        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input type="text" id="searchInput" placeholder="Cari twibbon (cth: MUBES, DAD)..." aria-label="Cari twibbon">
+    <section class="stats-strip" aria-label="Keunggulan Twibbon Kita">
+      <div class="stat-item">
+        <div class="stat-val">100% GRATIS</div>
+        <div class="stat-desc">Tanpa biaya berlangganan dan bebas watermark.</div>
       </div>
-      <div class="filters" role="group" aria-label="Filter kategori">
-        <button class="filter-btn active" data-filter="all">Semua</button>
-        <button class="filter-btn" data-filter="mubes">MUBES HIMASTI</button>
-        <button class="filter-btn" data-filter="dad">DAD IMM</button>
+      <div class="stat-item">
+        <div class="stat-val">HD 1080PX</div>
+        <div class="stat-desc">Ekspor PNG tajam siap unggah ke semua media sosial.</div>
       </div>
+      <div class="stat-item">
+        <div class="stat-val">INSTAN TANPA LOGIN</div>
+        <div class="stat-desc">Langsung pilih bingkai, atur foto, dan unduh seketika.</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-val">SIMPAN LOKAL</div>
+        <div class="stat-desc">Bingkai kustom tersimpan aman di IndexedDB perangkat Anda.</div>
+      </div>
+    </section>
+
+    <section id="koleksi" aria-label="Koleksi Twibbon">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eyebrow">Desain Resmi &amp; Kustom</div>
+          <h2 class="sec-title">KOLEKSI TWIBBON</h2>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="text" id="searchInput" placeholder="Cari twibbon (cth: MUBES, DAD, atau kustom)..." aria-label="Cari twibbon">
+        </div>
+        <div class="filters" role="group" aria-label="Filter kategori">
+          <button class="filter-btn active" data-filter="all">Semua</button>
+          <button class="filter-btn" data-filter="mubes">MUBES HIMASTI</button>
+          <button class="filter-btn" data-filter="dad">DAD IMM</button>
+          <button class="filter-btn" data-filter="custom">Twibbon Kustom</button>
+        </div>
+      </div>
+
+      <main class="grid" id="twibbonGrid" aria-label="Pilihan twibbon">
+        <a class="card" href="mubes.html" data-category="mubes" data-keywords="mubes himasti 2026 musyawarah besar teknik informasi ummat">
+          <div class="card-media">
+            <img src="assets/mubes-himasti-2026.png" alt="MUBES HIMASTI 2026" loading="lazy">
+          </div>
+          <div class="card-body">
+            <span class="card-tag">FUTURISTIK · MUBES</span>
+            <h3 class="card-title">MUBES HIMASTI 2026</h3>
+            <p class="card-desc">Bingkai resmi Musyawarah Besar HIMASTI 2026 dengan nuansa futuristik profesional.</p>
+            <div class="card-foot">
+              <span class="card-cta-label">Buka Editor</span>
+              <span class="arrow-circle" aria-hidden="true">↗</span>
+            </div>
+          </div>
+        </a>
+
+        <a class="card" href="dad.html" data-category="dad" data-keywords="dad imm darul arqam dasar merah teknik al khattab">
+          <div class="card-media">
+            <img src="assets/dad-reference.png" alt="DAD IMM" loading="lazy">
+          </div>
+          <div class="card-body">
+            <span class="card-tag">ENGINEERING · MERAH</span>
+            <h3 class="card-title">DAD IMM</h3>
+            <p class="card-desc">Gaya merah tegas Darul Arqam Dasar Komisariat Al Khattab Fakultas Teknik.</p>
+            <div class="card-foot">
+              <span class="card-cta-label">Buka Editor</span>
+              <span class="arrow-circle" aria-hidden="true">↗</span>
+            </div>
+          </div>
+        </a>
+
+        <div class="no-results" id="noResults">
+          <p>Tidak ada twibbon yang cocok dengan kata kunci pencarian Anda.</p>
+        </div>
+      </main>
+    </section>
+
+    <section class="how-section" aria-label="Cara kerja Twibbon Kita">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eyebrow">Alur 4 Langkah Cepat</div>
+          <h2 class="sec-title">CARA KERJA</h2>
+        </div>
+      </div>
+      <div class="steps-grid">
+        <div class="how-card">
+          <span class="how-arrow" aria-hidden="true">→</span>
+          <span class="how-num">01</span>
+          <h3>PILIH / UNGGAH BINGKAI</h3>
+          <p>Gunakan koleksi resmi atau unggah file bingkai PNG transparan buatanmu sendiri.</p>
+        </div>
+        <div class="how-card">
+          <span class="how-arrow" aria-hidden="true">→</span>
+          <span class="how-num">02</span>
+          <h3>MASUKKAN FOTO</h3>
+          <p>Pilih foto favoritmu berformat JPG, PNG, atau WebP langsung dari perangkat.</p>
+        </div>
+        <div class="how-card">
+          <span class="how-arrow" aria-hidden="true">→</span>
+          <span class="how-num">03</span>
+          <h3>ATUR POSISI &amp; ZOOM</h3>
+          <p>Geser langsung pada kanvas 1080×1080 lalu sesuaikan skala perbesaran dan rotasi.</p>
+        </div>
+        <div class="how-card">
+          <span class="how-num">04</span>
+          <h3>UNDUH PNG HD</h3>
+          <p>Simpan hasil akhir beresolusi tinggi secara instan tanpa dikirim ke server.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="editorial-footer">
+      <h2>SIAP PAKAI TWIBBON ACARAMU?</h2>
+      <p>Unggah bingkai PNG transparan acaramu sekarang, deteksi area foto otomatis, dan bagikan tautan editornya ke seluruh peserta.</p>
+      <a class="btn-primary" href="create.html">+ BUAT TWIBBON SEKARANG →</a>
+    </footer>
+
+    <div class="foot-meta">
+      <span>TWIBBON KITA · STUDIO BINGKAI DIGITAL</span>
+      <span>Foto diproses langsung di perangkat Anda tanpa dikirim ke server.</span>
     </div>
-
-    <main class="grid" id="twibbonGrid" aria-label="Pilihan twibbon">
-      <a class="card mubes" href="mubes.html" data-category="mubes" data-keywords="mubes himasti 2026 musyawarah besar teknik informasi ummat">
-        <div class="art"></div>
-        <div class="content">
-          <span class="tag">FUTURISTIK · MUBES</span>
-          <h2>MUBES HIMASTI 2026</h2>
-          <p>Bingkai resmi Musyawarah Besar HIMASTI 2026 dengan nuansa futuristik profesional.</p>
-          <span class="choose">Pilih twibbon <b>→</b></span>
-        </div>
-      </a>
-
-      <a class="card dad" href="dad.html" data-category="dad" data-keywords="dad imm darul arqam dasar merah teknik al khattab">
-        <div class="art"></div>
-        <div class="content">
-          <span class="tag">ENGINEERING · MERAH</span>
-          <h2>DAD IMM</h2>
-          <p>Gaya merah tegas Darul Arqam Dasar Komisariat Al Khattab Fakultas Teknik.</p>
-          <span class="choose">Pilih twibbon <b>→</b></span>
-        </div>
-      </a>
-
-      <div class="no-results" id="noResults">
-        <p>Tidak ada twibbon yang cocok dengan kata kunci pencarian Anda.</p>
-      </div>
-    </main>
-
-    <div class="foot">Foto diproses langsung di perangkat Anda dan aman tanpa dikirim ke server.</div>
   </div>
 
   <a class="whatsapp" href="https://wa.me/?text=Halo,%20saya%20ingin%20menggunakan%20Twibbon%20Kita." target="_blank" rel="noopener noreferrer" aria-label="Buka WhatsApp"><svg viewBox="0 0 32 32"><path d="M19.11 17.46c-.28-.14-1.66-.82-1.92-.91-.26-.09-.45-.14-.64.14-.19.28-.73.91-.9 1.1-.16.19-.33.21-.61.07-.28-.14-1.18-.43-2.24-1.38-.83-.74-1.39-1.65-1.55-1.93-.16-.28-.02-.43.12-.57.13-.13.28-.33.42-.49.14-.16.19-.28.28-.47.09-.19.05-.35-.02-.49-.07-.14-.64-1.54-.87-2.11-.23-.55-.46-.48-.64-.49h-.54c-.19 0-.49.07-.75.35-.26.28-.99.96-.99 2.35s1.01 2.73 1.15 2.92c.14.19 1.99 3.03 4.81 4.25.67.29 1.2.46 1.61.59.68.21 1.29.18 1.78.11.54-.08 1.66-.68 1.9-1.33.23-.65.23-1.22.16-1.33-.07-.12-.26-.19-.54-.33zM16.03 3.2A12.67 12.67 0 0 0 5.14 22.32L3.2 28.8l6.64-1.9a12.7 12.7 0 1 0 6.19-23.7zm0 22.94c-2.04 0-4.02-.6-5.71-1.72l-.41-.27-3.94 1.13 1.15-3.84-.27-.42a10.23 10.23 0 1 1 9.18 5.12z"/></svg></a>
 
+  <script src="assets/antigravity-cursor.js" data-theme="mono" defer></script>
+  <script src="assets/twibbon-store.js"></script>
   <script>
     const searchInput = document.getElementById('searchInput');
     const filterButtons = document.querySelectorAll('.filter-btn');
-    const cards = document.querySelectorAll('.card');
+    const twibbonGrid = document.getElementById('twibbonGrid');
     const noResults = document.getElementById('noResults');
 
     let currentFilter = 'all';
     let searchQuery = '';
 
     function filterCards() {
+      const cards = twibbonGrid.querySelectorAll('.card');
       let visibleCount = 0;
       cards.forEach(card => {
         const category = card.getAttribute('data-category');
-        const keywords = card.getAttribute('data-keywords') || '';
-        
+        const keywords = (card.getAttribute('data-keywords') || '').toLowerCase();
+
         const matchesCategory = (currentFilter === 'all' || category === currentFilter);
         const matchesSearch = (keywords.includes(searchQuery) || card.textContent.toLowerCase().includes(searchQuery));
 
@@ -419,6 +822,109 @@
       }
     }
 
+    function formatShortDate(iso) {
+      if (!iso) return '';
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return '';
+      return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    function buildCustomCard(item) {
+      const card = document.createElement('article');
+      card.className = 'card custom-card';
+      card.setAttribute('data-category', 'custom');
+      card.setAttribute('data-id', item.id);
+      card.setAttribute('data-keywords', (item.judul + ' ' + (item.deskripsi || '') + ' kustom custom').toLowerCase());
+
+      const media = document.createElement('div');
+      media.className = 'card-media checker';
+      const img = document.createElement('img');
+      img.src = item.dataUrl;
+      img.alt = item.judul;
+      img.loading = 'lazy';
+      media.appendChild(img);
+
+      const body = document.createElement('div');
+      body.className = 'card-body';
+
+      const tag = document.createElement('span');
+      tag.className = 'card-tag';
+      const dateStr = formatShortDate(item.tanggalDibuat);
+      tag.textContent = dateStr ? 'KUSTOM · ' + dateStr.toUpperCase() : 'KUSTOM · PNG';
+
+      const title = document.createElement('h3');
+      title.className = 'card-title';
+      title.textContent = item.judul;
+
+      const desc = document.createElement('p');
+      desc.className = 'card-desc';
+      desc.textContent = item.deskripsi || 'Bingkai twibbon kustom tersimpan di penyimpanan lokal perangkat Anda.';
+
+      const foot = document.createElement('div');
+      foot.className = 'card-foot';
+
+      const actions = document.createElement('div');
+      actions.className = 'custom-actions';
+
+      const useBtn = document.createElement('a');
+      useBtn.className = 'btn-use';
+      useBtn.href = 'editor.html?id=' + encodeURIComponent(item.id);
+      const useText = document.createElement('span');
+      useText.textContent = 'Gunakan';
+      const useArrow = document.createElement('span');
+      useArrow.className = 'arrow-circle';
+      useArrow.setAttribute('aria-hidden', 'true');
+      useArrow.textContent = '↗';
+      useBtn.appendChild(useText);
+      useBtn.appendChild(useArrow);
+
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'btn-delete';
+      delBtn.textContent = 'Hapus';
+      delBtn.setAttribute('aria-label', 'Hapus twibbon ' + item.judul);
+      delBtn.addEventListener('click', async () => {
+        if (!window.confirm('Hapus twibbon "' + item.judul + '" dari perangkat ini?')) return;
+        delBtn.disabled = true;
+        try {
+          await window.TwibbonStore.deleteTwibbon(item.id);
+          card.remove();
+          filterCards();
+        } catch (err) {
+          console.error(err);
+          delBtn.disabled = false;
+          alert(err.message || 'Gagal menghapus twibbon.');
+        }
+      });
+
+      actions.appendChild(useBtn);
+      actions.appendChild(delBtn);
+      foot.appendChild(actions);
+
+      body.appendChild(tag);
+      body.appendChild(title);
+      body.appendChild(desc);
+      body.appendChild(foot);
+
+      card.appendChild(media);
+      card.appendChild(body);
+      return card;
+    }
+
+    async function loadCustomTwibbons() {
+      if (!window.TwibbonStore) return;
+      try {
+        const items = await window.TwibbonStore.getAllTwibbons();
+        items.forEach(item => {
+          const card = buildCustomCard(item);
+          twibbonGrid.insertBefore(card, noResults);
+        });
+        filterCards();
+      } catch (err) {
+        console.error('Gagal memuat twibbon kustom:', err);
+      }
+    }
+
     searchInput.addEventListener('input', e => {
       searchQuery = e.target.value.toLowerCase().trim();
       filterCards();
@@ -432,6 +938,8 @@
         filterCards();
       });
     });
+
+    loadCustomTwibbons();
   </script>
 </body>
 </html>
