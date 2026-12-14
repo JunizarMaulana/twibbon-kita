@@ -450,3 +450,59 @@ button:disabled{opacity:.38;cursor:not-allowed;box-shadow:none;transform:none}
   .sliders-grid,.actions-grid,.actions-row{grid-template-columns:1fr}
   .step-pill{font-size:.66rem;padding:8px 4px;gap:5px}
 }
+
+/* === UPGRADE TYPOGRAPHY & ELECTRIC ORANGE ACCENT === */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap');
+
+:root {
+  --accent-orange: #FF5A1F;
+  --accent-orange-hover: #FF7340;
+  --accent-orange-glow: rgba(255, 90, 31, 0.22);
+  --font-display: 'Syne', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+body {
+  font-family: var(--font-sans) !important;
+  background-image: radial-gradient(circle at 82% 12%, rgba(255, 90, 31, 0.08), transparent 36%) !important;
+}
+
+h1, h2, .hero-title, .display-title {
+  font-family: var(--font-display) !important;
+  letter-spacing: -0.02em !important;
+}
+
+.eyebrow, .badge, .step-num, .stat-label, [class*="tag"], [class*="label"] {
+  font-family: var(--font-mono) !important;
+}
+
+/* Aksen Oranye pada Tombol Utama & CTA */
+.btn-primary, a[href*="create.html"].btn, button#downloadBtn {
+  background: var(--accent-orange) !important;
+  color: #0B0D10 !important;
+  border-color: var(--accent-orange) !important;
+  font-weight: 700 !important;
+  box-shadow: 0 8px 24px var(--accent-orange-glow) !important;
+}
+
+.btn-primary:hover, a[href*="create.html"].btn:hover, button#downloadBtn:hover {
+  background: var(--accent-orange-hover) !important;
+  transform: translateY(-2px);
+}
+
+/* Aksen Hover Kartu & Indikator Langkah Aktif */
+.card:hover, [class*="card"]:hover {
+  border-color: rgba(255, 90, 31, 0.45) !important;
+  box-shadow: 0 12px 32px rgba(255, 90, 31, 0.08) !important;
+}
+
+.step.active, .step-item.active {
+  border-color: var(--accent-orange) !important;
+  color: var(--accent-orange) !important;
+}
+
+::selection {
+  background: var(--accent-orange);
+  color: #0B0D10;
+}
