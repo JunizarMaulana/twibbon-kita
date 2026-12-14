@@ -65,16 +65,6 @@ Foto diproses sepenuhnya di browser perangkat pengguna dan tidak dikirim ke serv
 👨‍💻 Pengembang
 Nama: Junizar Maulana
 
-Afiliasi: Mahasiswa Teknik Informatika — Universitas Muhammadiyah Mataram
-
-Lokasi: Mataram, Nusa Tenggara Barat, Indonesia
-
-GitHub: @JunizarMaulana
-
-Instagram: @junizarmaulana
-
-
-
 ### Langkah 3: Unggah ke GitHub (3 Perintah Pendek Saja)
 Buka PowerShell, ketik **`Ctrl + C`** dulu jika layar masih ada tanda `>>`, lalu jalankan 3 baris singkat ini:
 
