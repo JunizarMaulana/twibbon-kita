@@ -32,3 +32,54 @@ twibbon-kita/
 │       ├── logo.png                # Logo resmi Twibbon Kita
 │       └── *.png                   # Aset bingkai resmi
 └── README.md                       # Dokumentasi proyek & panduan pengembangan
+
+
+🛠️ Menjalankan & Mengembangkan Secara Lokal
+1. Clone Repositori
+
+git clone [https://github.com/JunizarMaulana/twibbon-kita.git](https://github.com/JunizarMaulana/twibbon-kita.git)
+cd twibbon-kita
+
+2. Jalankan Server Statis Lokal
+Buka dist/index.html melalui server lokal agar fitur IndexedDB dan ekspor kanvas berjalan optimal:
+
+Bash
+python -m http.server 4173 --directory dist
+Kemudian buka http://localhost:4173 di browser (atau gunakan ekstensi Live Server di VS Code pada dist/index.html).
+
+3. Panduan Pengembangan
+Menambah Bingkai Bawaan Baru: Simpan file bingkai PNG transparan (1080 × 1080 px) ke dist/assets/, duplikasi dist/dad.html atau dist/mubes.html, sesuaikan koordinat lingkaran tengah (CIRCLE), lalu tambahkan kartunya ke bagian Koleksi Twibbon di dist/index.html.
+
+Menyesuaikan Tema & Warna: Ubah variabel warna (--accent-orange, latar #0B0D10, kartu #14171D) dan tipografi pada dist/assets/editorial.css.
+
+Mengelola Penyimpanan Kustom: Logika penyimpanan, pembacaan, dan penghapusan bingkai berada di dist/assets/twibbon-store.js.
+
+4. Deploy ke GitHub Pages
+Bash
+git add .
+git commit -m "feat: pembaruan fitur atau tampilan twibbon-kita"
+git push origin main
+🔒 Privasi
+Foto diproses sepenuhnya di browser perangkat pengguna dan tidak dikirim ke server mana pun.
+
+👨‍💻 Pengembang
+Nama: Junizar Maulana
+
+Afiliasi: Mahasiswa Teknik Informatika — Universitas Muhammadiyah Mataram
+
+Lokasi: Mataram, Nusa Tenggara Barat, Indonesia
+
+GitHub: @JunizarMaulana
+
+Instagram: @junizarmaulana
+
+
+---
+
+### Langkah 3: Unggah ke GitHub (3 Perintah Pendek Saja)
+Buka PowerShell, ketik **`Ctrl + C`** dulu jika layar masih ada tanda `>>`, lalu jalankan 3 baris singkat ini:
+
+```powershell
+git add README.md
+git commit -m "docs: update README"
+git push origin main
