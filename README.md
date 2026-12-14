@@ -74,7 +74,6 @@ GitHub: @JunizarMaulana
 Instagram: @junizarmaulana
 
 
----
 
 ### Langkah 3: Unggah ke GitHub (3 Perintah Pendek Saja)
 Buka PowerShell, ketik **`Ctrl + C`** dulu jika layar masih ada tanda `>>`, lalu jalankan 3 baris singkat ini:
