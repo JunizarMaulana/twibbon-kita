@@ -1,6 +1,8 @@
 /**
- * Modul penyimpanan lokal berbasis IndexedDB untuk Twibbon Kustom (Twibbon Kita).
- * Menyediakan API asinkron untuk menyimpan, membaca, memperbarui, dan menghapus twibbon.
+ * Modul IndexedDB untuk fitur "Tambah Desain Twibbon" (Twibbon Kita).
+ * Nama dan versi database sengaja dipertahankan agar twibbon yang sudah
+ * tersimpan di browser pengguna tetap terbaca. Record lama tanpa `kategori`
+ * otomatis dianggap berkategori "Lainnya".
  */
 (function (global) {
   'use strict';
@@ -8,6 +10,17 @@
   const DB_NAME = 'twibbon-kita-db';
   const DB_VERSION = 1;
   const STORE_NAME = 'twibbons';
+
+  const KATEGORI = ['Organisasi', 'Kampus', 'Acara', 'Komunitas', 'Kampanye', 'Lainnya'];
+  const KATEGORI_DEFAULT = 'Lainnya';
+
+  function normalizeKategori(value) {
+    return KATEGORI.includes(value) ? value : KATEGORI_DEFAULT;
+  }
+
+  function withKategori(record) {
+    return record ? { ...record, kategori: normalizeKategori(record.kategori) } : null;
+  }
 
   function openDatabase() {
     return new Promise((resolve, reject) => {
@@ -43,6 +56,7 @@
     return {
       id: input.id || generateId(),
       judul: String(input.judul || '').trim() || 'Twibbon Kustom',
+      kategori: normalizeKategori(input.kategori),
       deskripsi: String(input.deskripsi || '').trim(),
       dataUrl: String(input.dataUrl || ''),
       tanggalDibuat: input.tanggalDibuat || now
@@ -60,12 +74,17 @@
     return new Promise((resolve, reject) => {
       const tx = db.transaction(STORE_NAME, 'readwrite');
       const store = tx.objectStore(STORE_NAME);
-      const req = store.put(record);
+      store.put(record);
 
-      req.onsuccess = () => resolve(record);
-      req.onerror = () => reject(req.error || new Error('Gagal menyimpan twibbon ke IndexedDB.'));
-      tx.oncomplete = () => db.close();
-      tx.onerror = () => db.close();
+      // Tunggu commit transaksi: kuota penuh baru terdeteksi di tahap ini.
+      tx.oncomplete = () => { db.close(); resolve(record); };
+      tx.onabort = () => {
+        db.close();
+        const penuh = tx.error && tx.error.name === 'QuotaExceededError';
+        reject(penuh
+          ? new Error('Penyimpanan browser penuh. Hapus beberapa twibbon kustom lalu coba lagi.')
+          : tx.error || new Error('Gagal menyimpan twibbon ke IndexedDB.'));
+      };
     });
   }
 
@@ -78,7 +97,7 @@
       const req = store.getAll();
 
       req.onsuccess = () => {
-        const items = Array.isArray(req.result) ? req.result : [];
+        const items = (req.result || []).map(withKategori);
         items.sort((a, b) => new Date(b.tanggalDibuat).getTime() - new Date(a.tanggalDibuat).getTime());
         resolve(items);
       };
@@ -97,7 +116,7 @@
       const store = tx.objectStore(STORE_NAME);
       const req = store.get(id);
 
-      req.onsuccess = () => resolve(req.result || null);
+      req.onsuccess = () => resolve(withKategori(req.result));
       req.onerror = () => reject(req.error || new Error('Gagal memuat twibbon dari IndexedDB.'));
       tx.oncomplete = () => db.close();
       tx.onerror = () => db.close();
@@ -120,9 +139,9 @@
     });
   }
 
-  global.TwibbonStore = {
-    DB_NAME,
-    STORE_NAME,
+  global.CustomTwibbonDB = {
+    KATEGORI,
+    KATEGORI_DEFAULT,
     saveTwibbon,
     getAllTwibbons,
     getTwibbonById,

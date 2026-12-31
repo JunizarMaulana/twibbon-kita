@@ -1,0 +1,22 @@
+/* Halaman tambah desain */
+.canvas-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin-bottom:12px}
+.canvas-title{font-weight:600}
+.toggle-sample{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:.9rem;cursor:pointer;user-select:none}
+.toggle-sample input{width:18px;height:18px;margin:0;accent-color:var(--accent);cursor:pointer}
+
+.status-bar{display:flex;align-items:flex-start;gap:10px;margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--surface-2);color:var(--muted);font-size:.9rem}
+.status-dot{width:10px;height:10px;margin-top:6px;flex-shrink:0;background:var(--border-strong)}
+.status-bar.ok,.status-bar.warn{color:var(--text)}
+.status-bar.ok .status-dot{background:#1D8A45}
+.status-bar.warn .status-dot{background:var(--accent)}
+
+.floodfill-box{margin-top:12px;padding:16px;border-radius:14px;background:var(--surface-2)}
+.floodfill-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;margin-bottom:12px;font-size:.92rem;font-weight:600}
+#alphaPercent{color:var(--muted);font-weight:400}
+.tool-row{display:flex;flex-wrap:wrap;gap:8px}
+.tool-btn{flex:1 1 130px;min-height:44px;padding:9px 12px;border:1px solid var(--border);border-radius:10px;background:var(--field);font-size:.9rem;font-weight:500;transition:border-color .15s,background-color .15s}
+.tool-btn:hover:not(:disabled){border-color:var(--border-strong)}
+.tool-btn.active{border-color:var(--strong);background:var(--strong);color:var(--on-strong)}
+.slider-row{display:flex;align-items:center;gap:12px;margin-top:12px;color:var(--muted);font-size:.9rem}
+.slider-row input[type=range]{flex:1;min-width:0}
+.slider-row output{min-width:28px;color:var(--text);font-weight:600;text-align:right}

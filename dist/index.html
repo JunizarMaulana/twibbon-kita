@@ -3,715 +3,84 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Pusat twibbon generator editorial — pilih desain resmi atau unggah bingkai PNG kustom, atur foto presisi, dan unduh PNG HD instan.">
-  <title>Twibbon Kita — Studio Bingkai Foto Editorial</title>
+  <meta name="description" content="Pilih desain twibbon resmi atau unggah bingkai PNG sendiri, atur foto, lalu unduh PNG HD tanpa login dan tanpa watermark.">
+  <title>Twibbon Kita — Studio Bingkai Foto</title>
   <link rel="icon" type="image/png" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Pixel&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/editorial.css">
-  <style>
-    /* Hero Editorial 2-Kolom */
-    .hero{
-      display:grid;
-      grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);
-      gap:48px;
-      align-items:center;
-      padding:56px 0 48px;
-    }
-    .hero-eyebrow{
-      display:inline-flex;
-      align-items:center;
-      gap:8px;
-      padding:6px 12px;
-      border:1px solid var(--border);
-      border-radius:999px;
-      background:var(--surface);
-      color:var(--muted);
-      font-size:.72rem;
-      font-weight:700;
-      letter-spacing:.14em;
-      text-transform:uppercase;
-      margin-bottom:20px;
-    }
-    .hero-dot{
-      width:7px;
-      height:7px;
-      border-radius:50%;
-      background:var(--white);
-    }
-    .hero h1{
-      margin:0 0 20px;
-      font-family:var(--font-display);
-      font-size:clamp(3.6rem,7.6vw,6.4rem);
-      line-height:.92;
-      letter-spacing:.015em;
-      text-transform:uppercase;
-      color:var(--text);
-    }
-    .hero h1 span{
-      display:block;
-      color:var(--muted);
-    }
-    .hero-sub{
-      margin:0 0 32px;
-      max-width:520px;
-      color:var(--muted);
-      font-size:1rem;
-      line-height:1.68;
-    }
-    .hero-actions{
-      display:flex;
-      flex-wrap:wrap;
-      gap:14px;
-    }
-
-    /* Mockup Visual Twibbon Editorial (Sisi Kanan Hero) */
-    .hero-mockup{
-      background:var(--surface);
-      border:1px solid var(--border);
-      border-radius:24px;
-      padding:20px;
-      box-shadow:0 28px 70px rgba(0,0,0,0.6);
-    }
-    .mockup-head{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      margin-bottom:14px;
-      font-size:.72rem;
-      font-weight:700;
-      letter-spacing:.12em;
-      text-transform:uppercase;
-      color:var(--muted);
-    }
-    .mockup-pill{
-      padding:4px 10px;
-      border-radius:999px;
-      border:1px solid var(--border);
-      background:var(--surface-2);
-      color:var(--text);
-      font-size:.66rem;
-    }
-    .mockup-stage{
-      position:relative;
-      aspect-ratio:1;
-      border-radius:18px;
-      background:#090B0E;
-      border:1px solid var(--border);
-      overflow:hidden;
-      display:grid;
-      place-items:center;
-    }
-    .mockup-stage:before{
-      content:"";
-      position:absolute;
-      inset:0;
-      background-image:linear-gradient(rgba(255,255,255,0.035) 1px,transparent 1px),
-                       linear-gradient(90deg,rgba(255,255,255,0.035) 1px,transparent 1px);
-      background-size:28px 28px;
-    }
-    .mockup-frame{
-      position:relative;
-      width:78%;
-      aspect-ratio:1;
-      border-radius:22px;
-      border:1.5px solid rgba(255,255,255,0.22);
-      background:linear-gradient(155deg,#1A1E26,#0B0D10);
-      padding:20px;
-      display:flex;
-      flex-direction:column;
-      align-items:center;
-      justify-content:space-between;
-      box-shadow:0 20px 50px rgba(0,0,0,0.65);
-    }
-    .mockup-hole{
-      width:74%;
-      aspect-ratio:1;
-      border-radius:50%;
-      border:2px solid var(--white);
-      background:radial-gradient(circle at 50% 32%,#2B313D,#0E1116 74%);
-      position:relative;
-      overflow:hidden;
-      margin-top:4px;
-    }
-    .mockup-head-sil{
-      position:absolute;
-      left:50%;
-      top:26%;
-      transform:translateX(-50%);
-      width:34%;
-      aspect-ratio:1;
-      border-radius:50%;
-      background:#E2E8F0;
-    }
-    .mockup-body-sil{
-      position:absolute;
-      left:50%;
-      bottom:-16%;
-      transform:translateX(-50%);
-      width:68%;
-      height:48%;
-      border-radius:50% 50% 0 0;
-      background:#CBD5E1;
-    }
-    .mockup-caption{
-      width:100%;
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      padding-top:10px;
-      border-top:1px solid var(--border);
-      font-size:.66rem;
-      font-weight:700;
-      letter-spacing:.12em;
-      text-transform:uppercase;
-      color:var(--text);
-    }
-    .mockup-caption span:last-child{color:var(--muted)}
-    .mockup-foot{
-      margin-top:14px;
-      display:grid;
-      grid-template-columns:repeat(3,1fr);
-      gap:8px;
-    }
-    .mockup-stat{
-      padding:10px 8px;
-      border-radius:12px;
-      background:var(--surface-2);
-      border:1px solid var(--border);
-      text-align:center;
-      font-size:.68rem;
-      font-weight:700;
-      letter-spacing:.06em;
-      text-transform:uppercase;
-      color:var(--muted);
-    }
-    .mockup-stat strong{
-      display:block;
-      color:var(--text);
-      font-size:.78rem;
-      margin-bottom:2px;
-    }
-
-    /* Strip Statistik 4 Kolom */
-    .stats-strip{
-      display:grid;
-      grid-template-columns:repeat(4,1fr);
-      background:var(--surface);
-      border:1px solid var(--border);
-      border-radius:20px;
-      overflow:hidden;
-      margin-bottom:72px;
-    }
-    .stat-item{
-      padding:24px 22px;
-      border-right:1px solid var(--border);
-    }
-    .stat-item:last-child{border-right:none}
-    .stat-val{
-      font-family:var(--font-display);
-      font-size:1.55rem;
-      letter-spacing:.03em;
-      text-transform:uppercase;
-      color:var(--text);
-      margin-bottom:4px;
-    }
-    .stat-desc{
-      font-size:.82rem;
-      color:var(--muted);
-      line-height:1.45;
-    }
-
-    /* Section Header */
-    .sec-head{
-      display:flex;
-      flex-wrap:wrap;
-      align-items:flex-end;
-      justify-content:space-between;
-      gap:16px;
-      margin-bottom:22px;
-    }
-    .sec-eyebrow{
-      font-size:.72rem;
-      font-weight:700;
-      letter-spacing:.16em;
-      text-transform:uppercase;
-      color:var(--muted);
-      margin-bottom:6px;
-    }
-    .sec-title{
-      margin:0;
-      font-family:var(--font-display);
-      font-size:clamp(2.1rem,4vw,3rem);
-      letter-spacing:.02em;
-      text-transform:uppercase;
-      line-height:.98;
-    }
-
-    /* Toolbar Pencarian & Filter */
-    .toolbar{
-      display:flex;
-      flex-wrap:wrap;
-      gap:14px;
-      align-items:center;
-      justify-content:space-between;
-      margin:0 0 28px;
-      padding:14px 16px;
-      border:1px solid var(--border);
-      border-radius:18px;
-      background:var(--surface);
-    }
-    .search-box{
-      position:relative;
-      flex:1;
-      min-width:240px;
-    }
-    .search-box input{
-      width:100%;
-      padding:11px 16px 11px 42px;
-      border:1px solid var(--border);
-      border-radius:12px;
-      background:var(--bg);
-      color:var(--text);
-      font-size:.88rem;
-      outline:none;
-      transition:border-color .16s,box-shadow .16s;
-    }
-    .search-box input:focus{
-      border-color:rgba(255,255,255,0.3);
-      box-shadow:0 0 0 3px rgba(255,255,255,0.07);
-    }
-    .search-box input::placeholder{color:var(--dim)}
-    .search-icon{
-      position:absolute;
-      left:14px;
-      top:50%;
-      transform:translateY(-50%);
-      width:17px;
-      height:17px;
-      color:var(--muted);
-      pointer-events:none;
-    }
-    .filters{display:flex;flex-wrap:wrap;gap:8px}
-    .filter-btn{
-      padding:9px 16px;
-      border:1px solid var(--border);
-      border-radius:999px;
-      background:var(--bg);
-      color:var(--muted);
-      font-size:.76rem;
-      font-weight:700;
-      letter-spacing:.04em;
-      text-transform:uppercase;
-      transition:all .16s;
-    }
-    .filter-btn:hover{border-color:var(--border-hover);color:var(--text)}
-    .filter-btn.active{
-      background:var(--white);
-      border-color:var(--white);
-      color:var(--ink);
-    }
-
-    /* Grid Koleksi Twibbon 3 Kolom */
-    .grid{
-      display:grid;
-      grid-template-columns:repeat(3,minmax(0,1fr));
-      gap:24px;
-      margin-bottom:76px;
-    }
-    .card{
-      display:flex;
-      flex-direction:column;
-      background:var(--surface);
-      border:1px solid var(--border);
-      border-radius:22px;
-      overflow:hidden;
-      color:var(--text);
-      text-decoration:none;
-      transition:transform .24s ease,border-color .24s ease,background .24s ease;
-    }
-    .card:hover{
-      transform:translateY(-4px);
-      background:var(--surface-2);
-      border-color:var(--border-hover);
-    }
-    .card.hidden{display:none}
-    .card-media{
-      position:relative;
-      aspect-ratio:1;
-      overflow:hidden;
-      background:#090B0E;
-      border-bottom:1px solid var(--border);
-    }
-    .card-media.checker{
-      background-color:#0F1116;
-      background-image:
-        linear-gradient(45deg,#171A22 25%,transparent 25%),
-        linear-gradient(-45deg,#171A22 25%,transparent 25%),
-        linear-gradient(45deg,transparent 75%,#171A22 75%),
-        linear-gradient(-45deg,transparent 75%,#171A22 75%);
-      background-size:24px 24px;
-      background-position:0 0,0 12px,12px -12px,-12px 0;
-    }
-    .card-media img{
-      width:100%;
-      height:100%;
-      object-fit:cover;
-      display:block;
-      transition:transform .38s ease;
-    }
-    .card:hover .card-media img{transform:scale(1.03)}
-
-    .card-body{
-      flex:1;
-      display:flex;
-      flex-direction:column;
-      padding:20px;
-    }
-    .card-tag{
-      font-size:.69rem;
-      font-weight:700;
-      letter-spacing:.12em;
-      text-transform:uppercase;
-      color:var(--muted);
-      margin-bottom:8px;
-    }
-    .card-title{
-      margin:0 0 8px;
-      font-family:var(--font-display);
-      font-size:1.55rem;
-      letter-spacing:.02em;
-      text-transform:uppercase;
-      line-height:1.05;
-      color:var(--text);
-    }
-    .card-desc{
-      margin:0 0 20px;
-      color:var(--muted);
-      font-size:.86rem;
-      line-height:1.55;
-      flex:1;
-    }
-    .card-foot{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:10px;
-      padding-top:14px;
-      border-top:1px solid var(--border);
-    }
-    .card-cta-label{
-      font-size:.76rem;
-      font-weight:800;
-      letter-spacing:.08em;
-      text-transform:uppercase;
-      color:var(--text);
-    }
-    .arrow-circle{
-      display:grid;
-      place-items:center;
-      width:38px;
-      height:38px;
-      border-radius:50%;
-      background:var(--white);
-      color:var(--ink);
-      font-size:1rem;
-      font-weight:800;
-      flex-shrink:0;
-      text-decoration:none;
-      transition:transform .18s ease,background .18s ease;
-    }
-    .card:hover .arrow-circle{transform:translate(2px,-2px)}
-
-    .custom-actions{
-      display:flex;
-      align-items:center;
-      gap:8px;
-      width:100%;
-    }
-    .btn-use{
-      flex:1;
-      display:inline-flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:10px;
-      padding:6px 6px 6px 14px;
-      border-radius:999px;
-      border:1px solid var(--border);
-      background:var(--bg);
-      color:var(--text);
-      font-size:.76rem;
-      font-weight:800;
-      letter-spacing:.07em;
-      text-transform:uppercase;
-      text-decoration:none;
-      transition:border-color .16s,background .16s;
-    }
-    .btn-use:hover{border-color:var(--white);background:var(--surface-2)}
-    .btn-use .arrow-circle{width:32px;height:32px;font-size:.9rem}
-    .btn-delete{
-      padding:10px 14px;
-      border-radius:999px;
-      border:1px solid var(--border);
-      background:transparent;
-      color:var(--muted);
-      font-size:.74rem;
-      font-weight:700;
-      letter-spacing:.06em;
-      text-transform:uppercase;
-      transition:background .16s,color .16s,border-color .16s;
-    }
-    .btn-delete:hover{
-      background:var(--surface-2);
-      border-color:rgba(255,255,255,0.28);
-      color:var(--text);
-    }
-
-    .no-results{
-      grid-column:1/-1;
-      text-align:center;
-      padding:56px 20px;
-      border:1px dashed var(--border);
-      border-radius:20px;
-      background:var(--surface);
-      color:var(--muted);
-      font-size:.94rem;
-      display:none;
-    }
-    .no-results.show{display:block}
-
-    /* Cara Kerja 4 Langkah Horizontal */
-    .how-section{margin-bottom:76px}
-    .steps-grid{
-      display:grid;
-      grid-template-columns:repeat(4,1fr);
-      background:var(--surface);
-      border:1px solid var(--border);
-      border-radius:22px;
-      overflow:hidden;
-    }
-    .how-card{
-      position:relative;
-      padding:26px 24px;
-      border-right:1px solid var(--border);
-    }
-    .how-card:last-child{border-right:none}
-    .how-arrow{
-      position:absolute;
-      right:-13px;
-      top:26px;
-      z-index:2;
-      display:grid;
-      place-items:center;
-      width:26px;
-      height:26px;
-      border-radius:50%;
-      background:var(--surface-2);
-      border:1px solid var(--border);
-      color:var(--muted);
-      font-size:.74rem;
-      font-weight:800;
-    }
-    .how-card:last-child .how-arrow{display:none}
-    .how-num{
-      display:inline-block;
-      font-family:var(--font-display);
-      font-size:1.35rem;
-      letter-spacing:.05em;
-      color:var(--muted);
-      margin-bottom:14px;
-    }
-    .how-card h3{
-      margin:0 0 8px;
-      font-family:var(--font-display);
-      font-size:1.25rem;
-      letter-spacing:.03em;
-      text-transform:uppercase;
-      color:var(--text);
-    }
-    .how-card p{
-      margin:0;
-      color:var(--muted);
-      font-size:.83rem;
-      line-height:1.55;
-    }
-
-    /* Footer Editorial */
-    .editorial-footer{
-      background:var(--surface);
-      border:1px solid var(--border);
-      border-radius:28px;
-      padding:52px 36px;
-      text-align:center;
-      margin-bottom:32px;
-    }
-    .editorial-footer h2{
-      margin:0 0 14px;
-      font-family:var(--font-display);
-      font-size:clamp(2.2rem,5vw,3.8rem);
-      letter-spacing:.02em;
-      text-transform:uppercase;
-      line-height:.96;
-    }
-    .editorial-footer p{
-      margin:0 auto 28px;
-      max-width:520px;
-      color:var(--muted);
-      font-size:.94rem;
-      line-height:1.6;
-    }
-    .foot-meta{
-      display:flex;
-      flex-wrap:wrap;
-      align-items:center;
-      justify-content:space-between;
-      gap:12px;
-      padding:18px 0 42px;
-      border-top:1px solid var(--border);
-      color:var(--dim);
-      font-size:.8rem;
-    }
-
-    .whatsapp{
-      position:fixed;
-      right:22px;
-      bottom:22px;
-      z-index:28;
-      display:grid;
-      place-items:center;
-      width:50px;
-      height:50px;
-      border-radius:50%;
-      color:var(--ink);
-      background:var(--white);
-      border:1px solid var(--white);
-      box-shadow:0 12px 30px rgba(0,0,0,0.55);
-      transition:transform .18s;
-    }
-    .whatsapp:hover{transform:scale(1.08)}
-    .whatsapp svg{width:24px;fill:currentColor}
-
-    @media(max-width:1024px){
-      .hero{grid-template-columns:1fr;gap:32px;padding:36px 0}
-      .hero-mockup{max-width:480px}
-      .stats-strip{grid-template-columns:repeat(2,1fr)}
-      .stat-item:nth-child(2){border-right:none}
-      .stat-item:nth-child(1),.stat-item:nth-child(2){border-bottom:1px solid var(--border)}
-      .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-      .steps-grid{grid-template-columns:repeat(2,1fr)}
-      .how-card:nth-child(2){border-right:none}
-      .how-card:nth-child(1),.how-card:nth-child(2){border-bottom:1px solid var(--border)}
-      .how-card:nth-child(2) .how-arrow{display:none}
-    }
-    @media(max-width:640px){
-      .stats-strip,.grid,.steps-grid{grid-template-columns:1fr}
-      .stat-item,.how-card{border-right:none;border-bottom:1px solid var(--border)}
-      .stat-item:last-child,.how-card:last-child{border-bottom:none}
-      .how-arrow{display:none}
-      .editorial-footer{padding:36px 20px}
-    }
-  </style>
+  <link rel="stylesheet" href="assets/home.css">
+  <link rel="stylesheet" href="assets/motion.css">
 </head>
 <body>
   <div class="wrap">
     <header class="top">
       <a class="brand" href="index.html">
-        <img src="assets/logo.png" alt="Logo Twibbon" class="brand-logo">
-        <span class="brand-text">TWIBBON KITA</span>
+        <img src="assets/logo.png" alt="" class="brand-logo">
+        <span class="brand-text">Twibbon Kita</span>
       </a>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#koleksi">Koleksi</a>
+        <a href="#cara-kerja">Cara kerja</a>
+        <a href="#tentang">Tentang</a>
+      </nav>
       <div class="top-actions">
-        <a class="nav-cta" href="create.html">+ BUAT TWIBBON</a>
+        <a class="nav-cta" href="create.html">Buat twibbon</a>
       </div>
     </header>
 
     <section class="hero">
-      <div>
-        <div class="hero-eyebrow"><span class="hero-dot"></span> Studio Bingkai Digital · Tanpa Login</div>
-        <h1>BINGKAI FOTO <span>TWIBBON KITA</span></h1>
-        <p class="hero-sub">Pilih bingkai resmi atau unggah desain PNG transparan milikmu sendiri. Atur posisi, zoom, dan rotasi foto secara presisi langsung di perangkat tanpa watermark.</p>
+      <div class="hero-spec">
+        <strong>1080 × 1080</strong>
+        <p>Hasil PNG tajam dan tanpa watermark, siap diunggah ke media sosial.</p>
+      </div>
+      <div class="hero-art">
+        <img class="art-pc" src="assets/hero-komputer.webp" width="900" height="1171" fetchpriority="high" alt="Komputer retro oranye dengan logo Twibbon Kita di layarnya">
+        <img class="art-float art-kertas" src="assets/hero-kertas.webp" width="220" height="227" alt="">
+        <img class="art-float art-amplop" src="assets/hero-amplop.webp" width="260" height="185" alt="">
+        <img class="art-float art-cincin" src="assets/hero-cincin.webp" width="260" height="104" alt="">
+        <img class="art-float art-lengkung" src="assets/hero-lengkung.webp" width="220" height="181" alt="">
+      </div>
+      <h1 class="wordmark"><span>Twibbon</span> <span>Kita</span></h1>
+      <div class="hero-main">
+        <p>Pilih bingkai resmi atau unggah bingkai PNG milikmu. Gratis, tanpa login, dan fotomu tidak pernah meninggalkan perangkat.</p>
         <div class="hero-actions">
-          <a class="btn-primary" href="#koleksi">JELAJAHI BINGKAI ↓</a>
-          <a class="btn-secondary" href="create.html">+ UNGGAH BINGKAI</a>
+          <a class="btn-primary" href="#koleksi">Pilih bingkai</a>
+          <a class="btn-secondary" href="create.html">Unggah bingkai</a>
         </div>
-      </div>
-
-      <aside class="hero-mockup" aria-label="Pratinjau mockup studio twibbon">
-        <div class="mockup-head">
-          <span>PREVIEW STUDIO</span>
-          <span class="mockup-pill">1080 × 1080 PX</span>
-        </div>
-        <div class="mockup-stage">
-          <div class="mockup-frame">
-            <div class="mockup-hole">
-              <div class="mockup-head-sil"></div>
-              <div class="mockup-body-sil"></div>
-            </div>
-            <div class="mockup-caption">
-              <span>TWIBBON KITA</span>
-              <span>PNG HD</span>
-            </div>
-          </div>
-        </div>
-        <div class="mockup-foot">
-          <div class="mockup-stat"><strong>100%</strong>Zoom</div>
-          <div class="mockup-stat"><strong>0°</strong>Putar</div>
-          <div class="mockup-stat"><strong>HD</strong>Ekspor</div>
-        </div>
-      </aside>
-    </section>
-
-    <section class="stats-strip" aria-label="Keunggulan Twibbon Kita">
-      <div class="stat-item">
-        <div class="stat-val">100% GRATIS</div>
-        <div class="stat-desc">Tanpa biaya berlangganan dan bebas watermark.</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-val">HD 1080PX</div>
-        <div class="stat-desc">Ekspor PNG tajam siap unggah ke semua media sosial.</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-val">INSTAN TANPA LOGIN</div>
-        <div class="stat-desc">Langsung pilih bingkai, atur foto, dan unduh seketika.</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-val">SIMPAN LOKAL</div>
-        <div class="stat-desc">Bingkai kustom tersimpan aman di IndexedDB perangkat Anda.</div>
       </div>
     </section>
 
-    <section id="koleksi" aria-label="Koleksi Twibbon">
-      <div class="sec-head">
-        <div>
-          <div class="sec-eyebrow">Desain Resmi &amp; Kustom</div>
-          <h2 class="sec-title">KOLEKSI TWIBBON</h2>
-        </div>
-      </div>
-
+    <section class="section" id="koleksi" aria-labelledby="judul-koleksi">
+      <h2 id="judul-koleksi">Koleksi twibbon</h2>
       <div class="toolbar">
         <div class="search-box">
-          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-          <input type="text" id="searchInput" placeholder="Cari twibbon (cth: MUBES, DAD, atau kustom)..." aria-label="Cari twibbon">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="text" id="searchInput" placeholder="Cari judul atau kategori" aria-label="Cari twibbon">
         </div>
         <div class="filters" role="group" aria-label="Filter kategori">
           <button class="filter-btn active" data-filter="all">Semua</button>
           <button class="filter-btn" data-filter="mubes">MUBES HIMASTI</button>
           <button class="filter-btn" data-filter="dad">DAD IMM</button>
-          <button class="filter-btn" data-filter="custom">Twibbon Kustom</button>
+          <button class="filter-btn" data-filter="hari-besar">Hari besar</button>
+          <button class="filter-btn" data-filter="sekolah">Sekolah</button>
+          <button class="filter-btn" data-filter="umum">Umum</button>
+          <button class="filter-btn" data-filter="custom">Kustom</button>
         </div>
       </div>
 
       <main class="grid" id="twibbonGrid" aria-label="Pilihan twibbon">
         <a class="card" href="mubes.html" data-category="mubes" data-keywords="mubes himasti 2026 musyawarah besar teknik informasi ummat">
           <div class="card-media">
-            <img src="assets/mubes-himasti-2026.png" alt="MUBES HIMASTI 2026" loading="lazy">
+            <img src="assets/mubes-himasti-2026.png" alt="Bingkai MUBES HIMASTI 2026" loading="lazy">
           </div>
           <div class="card-body">
-            <span class="card-tag">FUTURISTIK · MUBES</span>
+            <span class="card-tag">Musyawarah besar</span>
             <h3 class="card-title">MUBES HIMASTI 2026</h3>
-            <p class="card-desc">Bingkai resmi Musyawarah Besar HIMASTI 2026 dengan nuansa futuristik profesional.</p>
+            <p class="card-desc">Bingkai resmi Musyawarah Besar HIMASTI 2026 bernuansa ungu futuristik.</p>
             <div class="card-foot">
-              <span class="card-cta-label">Buka Editor</span>
+              <span class="card-cta-label">Buka editor</span>
               <span class="arrow-circle" aria-hidden="true">↗</span>
             </div>
           </div>
@@ -719,103 +88,221 @@
 
         <a class="card" href="dad.html" data-category="dad" data-keywords="dad imm darul arqam dasar merah teknik al khattab">
           <div class="card-media">
-            <img src="assets/dad-reference.png" alt="DAD IMM" loading="lazy">
+            <img src="assets/dad-reference.png" alt="Bingkai DAD IMM" loading="lazy">
           </div>
           <div class="card-body">
-            <span class="card-tag">ENGINEERING · MERAH</span>
+            <span class="card-tag">Darul Arqam Dasar</span>
             <h3 class="card-title">DAD IMM</h3>
-            <p class="card-desc">Gaya merah tegas Darul Arqam Dasar Komisariat Al Khattab Fakultas Teknik.</p>
+            <p class="card-desc">Bingkai merah Komisariat Al Khattab Fakultas Teknik.</p>
             <div class="card-foot">
-              <span class="card-cta-label">Buka Editor</span>
+              <span class="card-cta-label">Buka editor</span>
+              <span class="arrow-circle" aria-hidden="true">↗</span>
+            </div>
+          </div>
+        </a>
+
+        <a class="card" href="editor.html?id=bawaan-ramadhan" data-category="hari-besar" data-keywords="marhaban ya ramadhan hari besar puasa islam masjid lentera">
+          <div class="card-media checker">
+            <img src="assets/bingkai/ramadhan.webp" alt="Bingkai Marhaban ya Ramadhan" width="1080" height="1080" loading="lazy">
+          </div>
+          <div class="card-body">
+            <span class="card-tag">Hari besar</span>
+            <h3 class="card-title">Marhaban ya Ramadhan</h3>
+            <p class="card-desc">Jendela masjid emas dengan lentera dan bulan sabit.</p>
+            <div class="card-foot">
+              <span class="card-cta-label">Buka editor</span>
+              <span class="arrow-circle" aria-hidden="true">↗</span>
+            </div>
+          </div>
+        </a>
+
+        <a class="card" href="editor.html?id=bawaan-idulfitri" data-category="hari-besar" data-keywords="selamat idulfitri hari besar lebaran idul fitri ketupat islam">
+          <div class="card-media checker">
+            <img src="assets/bingkai/idulfitri.webp" alt="Bingkai Selamat Idulfitri" width="1080" height="1080" loading="lazy">
+          </div>
+          <div class="card-body">
+            <span class="card-tag">Hari besar</span>
+            <h3 class="card-title">Selamat Idulfitri</h3>
+            <p class="card-desc">Ketupat anyaman di atas kuning cerah, lengkap dengan ucapan maaf lahir batin.</p>
+            <div class="card-foot">
+              <span class="card-cta-label">Buka editor</span>
+              <span class="arrow-circle" aria-hidden="true">↗</span>
+            </div>
+          </div>
+        </a>
+
+        <a class="card" href="editor.html?id=bawaan-hut-ri" data-category="hari-besar" data-keywords="dirgahayu indonesia hari besar hut ri kemerdekaan 17 agustus merdeka agustusan">
+          <div class="card-media checker">
+            <img src="assets/bingkai/hut-ri.webp" alt="Bingkai Dirgahayu Indonesia" width="1080" height="1080" loading="lazy">
+          </div>
+          <div class="card-body">
+            <span class="card-tag">Hari besar</span>
+            <h3 class="card-title">Dirgahayu Indonesia</h3>
+            <p class="card-desc">Merah putih, umbul-umbul, dan kerupuk lomba tujuh belasan.</p>
+            <div class="card-foot">
+              <span class="card-cta-label">Buka editor</span>
+              <span class="arrow-circle" aria-hidden="true">↗</span>
+            </div>
+          </div>
+        </a>
+
+        <a class="card" href="editor.html?id=bawaan-batik" data-category="hari-besar" data-keywords="bangga berbatik hari besar hari batik nasional budaya nusantara">
+          <div class="card-media checker">
+            <img src="assets/bingkai/batik.webp" alt="Bingkai Bangga Berbatik" width="1080" height="1080" loading="lazy">
+          </div>
+          <div class="card-body">
+            <span class="card-tag">Hari besar</span>
+            <h3 class="card-title">Bangga Berbatik</h3>
+            <p class="card-desc">Jendela gunungan dengan motif kawung dan mega mendung.</p>
+            <div class="card-foot">
+              <span class="card-cta-label">Buka editor</span>
+              <span class="arrow-circle" aria-hidden="true">↗</span>
+            </div>
+          </div>
+        </a>
+
+        <a class="card" href="editor.html?id=bawaan-mpls" data-category="sekolah" data-keywords="siap ikut mpls sekolah masa pengenalan lingkungan sekolah siswa baru id card">
+          <div class="card-media checker">
+            <img src="assets/bingkai/mpls.webp" alt="Bingkai Siap Ikut MPLS" width="1080" height="1080" loading="lazy">
+          </div>
+          <div class="card-body">
+            <span class="card-tag">Sekolah</span>
+            <h3 class="card-title">Siap Ikut MPLS</h3>
+            <p class="card-desc">Fotomu tampil di kartu pengenal siswa baru.</p>
+            <div class="card-foot">
+              <span class="card-cta-label">Buka editor</span>
+              <span class="arrow-circle" aria-hidden="true">↗</span>
+            </div>
+          </div>
+        </a>
+
+        <a class="card" href="editor.html?id=bawaan-ldks" data-category="sekolah" data-keywords="ldks level up sekolah latihan dasar kepemimpinan siswa osis pixel game">
+          <div class="card-media checker">
+            <img src="assets/bingkai/ldks.webp" alt="Bingkai LDKS Level Up" width="1080" height="1080" loading="lazy">
+          </div>
+          <div class="card-body">
+            <span class="card-tag">Sekolah</span>
+            <h3 class="card-title">LDKS Level Up</h3>
+            <p class="card-desc">Gaya gim piksel untuk latihan kepemimpinan siswa.</p>
+            <div class="card-foot">
+              <span class="card-cta-label">Buka editor</span>
+              <span class="arrow-circle" aria-hidden="true">↗</span>
+            </div>
+          </div>
+        </a>
+
+        <a class="card" href="editor.html?id=bawaan-berkemah" data-category="sekolah" data-keywords="siap berkemah sekolah kemah pramuka persami alam gunung">
+          <div class="card-media checker">
+            <img src="assets/bingkai/berkemah.webp" alt="Bingkai Siap Berkemah" width="1080" height="1080" loading="lazy">
+          </div>
+          <div class="card-body">
+            <span class="card-tag">Sekolah</span>
+            <h3 class="card-title">Siap Berkemah</h3>
+            <p class="card-desc">Bingkai kayu di bawah langit malam, dengan tenda dan api unggun.</p>
+            <div class="card-foot">
+              <span class="card-cta-label">Buka editor</span>
+              <span class="arrow-circle" aria-hidden="true">↗</span>
+            </div>
+          </div>
+        </a>
+
+        <a class="card" href="editor.html?id=bawaan-wisuda" data-category="sekolah" data-keywords="resmi wisuda sekolah lulus kelulusan toga sarjana kampus">
+          <div class="card-media checker">
+            <img src="assets/bingkai/wisuda.webp" alt="Bingkai Resmi Wisuda" width="1080" height="1080" loading="lazy">
+          </div>
+          <div class="card-body">
+            <span class="card-tag">Sekolah</span>
+            <h3 class="card-title">Resmi Wisuda</h3>
+            <p class="card-desc">Toga, ijazah, dan daun laurel emas untuk hari kelulusan.</p>
+            <div class="card-foot">
+              <span class="card-cta-label">Buka editor</span>
+              <span class="arrow-circle" aria-hidden="true">↗</span>
+            </div>
+          </div>
+        </a>
+
+        <a class="card" href="editor.html?id=bawaan-ulang-tahun" data-category="umum" data-keywords="selamat ulang tahun umum ultah birthday pesta kue balon">
+          <div class="card-media checker">
+            <img src="assets/bingkai/ulang-tahun.webp" alt="Bingkai Selamat Ulang Tahun" width="1080" height="1080" loading="lazy">
+          </div>
+          <div class="card-body">
+            <span class="card-tag">Umum</span>
+            <h3 class="card-title">Selamat Ulang Tahun</h3>
+            <p class="card-desc">Balon, kue, dan konfeti untuk yang sedang berulang tahun.</p>
+            <div class="card-foot">
+              <span class="card-cta-label">Buka editor</span>
+              <span class="arrow-circle" aria-hidden="true">↗</span>
+            </div>
+          </div>
+        </a>
+
+        <a class="card" href="editor.html?id=bawaan-jaga-laut" data-category="umum" data-keywords="jaga laut kita umum kampanye lingkungan plastik ikan penyu">
+          <div class="card-media checker">
+            <img src="assets/bingkai/jaga-laut.webp" alt="Bingkai Jaga Laut Kita" width="1080" height="1080" loading="lazy">
+          </div>
+          <div class="card-body">
+            <span class="card-tag">Umum</span>
+            <h3 class="card-title">Jaga Laut Kita</h3>
+            <p class="card-desc">Jendela kapal di antara terumbu karang untuk kampanye kurangi plastik.</p>
+            <div class="card-foot">
+              <span class="card-cta-label">Buka editor</span>
               <span class="arrow-circle" aria-hidden="true">↗</span>
             </div>
           </div>
         </a>
 
         <div class="no-results" id="noResults">
-          <p>Tidak ada twibbon yang cocok dengan kata kunci pencarian Anda.</p>
+          <p>Tidak ada twibbon yang cocok. Coba kata kunci lain, atau unggah bingkaimu sendiri.</p>
         </div>
+
+        <a class="add-tile" href="create.html">
+          <span class="plus" aria-hidden="true">+</span>
+          <span><strong>Tambah desain</strong>Unggah bingkai PNG transparan dan simpan di browser ini.</span>
+        </a>
       </main>
     </section>
 
-    <section class="how-section" aria-label="Cara kerja Twibbon Kita">
-      <div class="sec-head">
-        <div>
-          <div class="sec-eyebrow">Alur 4 Langkah Cepat</div>
-          <h2 class="sec-title">CARA KERJA</h2>
-        </div>
-      </div>
-      <div class="steps-grid">
-        <div class="how-card">
-          <span class="how-arrow" aria-hidden="true">→</span>
-          <span class="how-num">01</span>
-          <h3>PILIH / UNGGAH BINGKAI</h3>
-          <p>Gunakan koleksi resmi atau unggah file bingkai PNG transparan buatanmu sendiri.</p>
-        </div>
-        <div class="how-card">
-          <span class="how-arrow" aria-hidden="true">→</span>
-          <span class="how-num">02</span>
-          <h3>MASUKKAN FOTO</h3>
-          <p>Pilih foto favoritmu berformat JPG, PNG, atau WebP langsung dari perangkat.</p>
-        </div>
-        <div class="how-card">
-          <span class="how-arrow" aria-hidden="true">→</span>
-          <span class="how-num">03</span>
-          <h3>ATUR POSISI &amp; ZOOM</h3>
-          <p>Geser langsung pada kanvas 1080×1080 lalu sesuaikan skala perbesaran dan rotasi.</p>
-        </div>
-        <div class="how-card">
-          <span class="how-num">04</span>
-          <h3>UNDUH PNG HD</h3>
-          <p>Simpan hasil akhir beresolusi tinggi secara instan tanpa dikirim ke server.</p>
-        </div>
-      </div>
+    <section class="section" id="cara-kerja" aria-labelledby="judul-cara">
+      <h2 id="judul-cara">Empat langkah sampai jadi</h2>
+      <ol class="how-list">
+        <li><span class="how-num" aria-hidden="true">1</span><h3>Pilih bingkai</h3><p>Pakai koleksi resmi atau unggah bingkai PNG transparan sendiri.</p></li>
+        <li><span class="how-num" aria-hidden="true">2</span><h3>Masukkan foto</h3><p>Ambil foto JPG, PNG, atau WebP dari perangkatmu.</p></li>
+        <li><span class="how-num" aria-hidden="true">3</span><h3>Atur dan hias</h3><p>Geser, perbesar, dan putar foto. Di bingkai kustom, kamu juga bisa menambah teks, ikon, dan logo.</p></li>
+        <li><span class="how-num" aria-hidden="true">4</span><h3>Unduh PNG HD</h3><p>Simpan hasilnya langsung ke perangkat, siap dibagikan.</p></li>
+      </ol>
     </section>
 
-      <section id="tentang" style="max-width:1160px;margin:72px auto;padding:0 24px;">
-    <div style="background:#14171D;border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:40px 32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:32px;align-items:start;">
-      <div>
-        <span style="display:inline-block;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:#FF5A1F;font-family:'JetBrains Mono',monospace;margin-bottom:12px;">TENTANG PLATFORM</span>
-        <h2 style="font-family:'Syne',sans-serif;font-size:clamp(32px,4vw,46px);line-height:1.05;letter-spacing:1px;text-transform:uppercase;color:#F8FAFC;margin:0 0 16px;">BINGKAI DIGITAL TANPA RIBET</h2>
-        <p style="color:#CBD5E1;font-size:15px;line-height:1.7;margin:0 0 14px;">
-          <strong>Twibbon Kita</strong> adalah platform pembuat dan pengelola bingkai foto digital gratis untuk kampanye, organisasi kampus, kepanitiaan, maupun acara komunitas—tanpa perlu login dan tanpa watermark.
-        </p>
-        <p style="color:#94A3B8;font-size:14px;line-height:1.7;margin:0;">
-          Seluruh pemrosesan foto serta penyimpanan bingkai kustom berjalan langsung di browser perangkat Anda sehingga cepat, ringan, dan menjaga privasi sepenuhnya.
-        </p>
+    <section class="section about" id="tentang" aria-labelledby="judul-tentang">
+      <div class="about-text">
+        <h2 id="judul-tentang">Bingkai digital tanpa ribet</h2>
+        <p><strong>Twibbon Kita</strong> adalah platform pembuat dan pengelola bingkai foto digital gratis untuk kampanye, organisasi kampus, kepanitiaan, maupun acara komunitas.</p>
+        <p>Seluruh pemrosesan foto dan penyimpanan bingkai kustom berjalan di browser perangkatmu, sehingga cepat, ringan, dan menjaga privasi.</p>
       </div>
-      <div style="display:flex;flex-direction:column;gap:14px;">
-        <div style="background:#0B0D10;border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:18px 20px;">
-          <div style="font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#F8FAFC;font-weight:700;margin-bottom:6px;"><span style="color:#FF5A1F;">01 / PRIVASI TERJAGA (100</span>% CLIENT-SIDE)</div>
-          <div style="font-size:13.5px;color:#94A3B8;line-height:1.6;">Foto tidak pernah diunggah ke server eksternal; seluruh penggabungan gambar diproses langsung di perangkat pengguna.</div>
-        </div>
-        <div style="background:#0B0D10;border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:18px 20px;">
-          <div style="font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#F8FAFC;font-weight:700;margin-bottom:6px;"><span style="color:#FF5A1F;">02 / KUALITAS TAJAM HD 1080×1080 PX</span></div>
-          <div style="font-size:13.5px;color:#94A3B8;line-height:1.6;">Hasil ekspor PNG beresolusi tinggi, bersih tanpa watermark, siap dibagikan ke Instagram, WhatsApp, dan media sosial lainnya.</div>
-        </div>
-        <div style="background:#0B0D10;border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:18px 20px;">
-          <div style="font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#F8FAFC;font-weight:700;margin-bottom:6px;"><span style="color:#FF5A1F;">03 / BUAT </span>& SIMPAN MANDIRI</div>
-          <div style="font-size:13.5px;color:#94A3B8;line-height:1.6;">Unggah bingkai PNG transparan kustom Anda sendiri, simpan otomatis di browser, dan gunakan kembali kapan saja.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-<footer class="editorial-footer">
-      <h2>SIAP PAKAI TWIBBON ACARAMU?</h2>
-      <p>Unggah bingkai PNG transparan acaramu sekarang, deteksi area foto otomatis, dan bagikan tautan editornya ke seluruh peserta.</p>
-      <a class="btn-primary" href="create.html">+ BUAT TWIBBON SEKARANG →</a>
-    </footer>
+      <dl class="about-points">
+        <div><dt>Privasi terjaga</dt><dd>Foto tidak pernah diunggah ke server. Penggabungan gambar diproses langsung di perangkatmu.</dd></div>
+        <div><dt>Hasil tajam 1080 × 1080</dt><dd>PNG beresolusi tinggi tanpa watermark, siap untuk Instagram, WhatsApp, dan media sosial lain.</dd></div>
+        <div><dt>Buat dan simpan sendiri</dt><dd>Unggah bingkai PNG transparan, simpan di browser, lalu pakai lagi kapan saja.</dd></div>
+      </dl>
+    </section>
 
-    <div class="foot-meta">
-      <span>TWIBBON KITA · STUDIO BINGKAI DIGITAL</span>
-      <span>Foto diproses langsung di perangkat Anda tanpa dikirim ke server.</span>
-    </div>
+    <footer>
+      <div class="closing">
+        <h2>Punya acara? Pasang bingkainya di sini</h2>
+        <p>Unggah PNG transparan, area fotonya terdeteksi otomatis, dan bingkai langsung siap dipakai di browser ini.</p>
+        <a class="btn-primary" href="create.html">Buat twibbon</a>
+      </div>
+      <div class="foot-meta">
+        <span>Twibbon Kita, studio bingkai digital</span>
+        <span>Foto diproses di perangkatmu, tidak dikirim ke server.</span>
+      </div>
+    </footer>
   </div>
 
   <a class="whatsapp" href="https://wa.me/?text=Halo,%20saya%20ingin%20menggunakan%20Twibbon%20Kita." target="_blank" rel="noopener noreferrer" aria-label="Buka WhatsApp"><svg viewBox="0 0 32 32"><path d="M19.11 17.46c-.28-.14-1.66-.82-1.92-.91-.26-.09-.45-.14-.64.14-.19.28-.73.91-.9 1.1-.16.19-.33.21-.61.07-.28-.14-1.18-.43-2.24-1.38-.83-.74-1.39-1.65-1.55-1.93-.16-.28-.02-.43.12-.57.13-.13.28-.33.42-.49.14-.16.19-.28.28-.47.09-.19.05-.35-.02-.49-.07-.14-.64-1.54-.87-2.11-.23-.55-.46-.48-.64-.49h-.54c-.19 0-.49.07-.75.35-.26.28-.99.96-.99 2.35s1.01 2.73 1.15 2.92c.14.19 1.99 3.03 4.81 4.25.67.29 1.2.46 1.61.59.68.21 1.29.18 1.78.11.54-.08 1.66-.68 1.9-1.33.23-.65.23-1.22.16-1.33-.07-.12-.26-.19-.54-.33zM16.03 3.2A12.67 12.67 0 0 0 5.14 22.32L3.2 28.8l6.64-1.9a12.7 12.7 0 1 0 6.19-23.7zm0 22.94c-2.04 0-4.02-.6-5.71-1.72l-.41-.27-3.94 1.13 1.15-3.84-.27-.42a10.23 10.23 0 1 1 9.18 5.12z"/></svg></a>
 
   <script src="assets/antigravity-cursor.js" data-theme="mono" defer></script>
-  <script src="assets/twibbon-store.js"></script>
+  <script src="js/motion.js"></script>
+  <script src="js/custom-twibbon-db.js"></script>
   <script>
     const searchInput = document.getElementById('searchInput');
     const filterButtons = document.querySelectorAll('.filter-btn');
@@ -862,7 +349,7 @@
       card.className = 'card custom-card';
       card.setAttribute('data-category', 'custom');
       card.setAttribute('data-id', item.id);
-      card.setAttribute('data-keywords', (item.judul + ' ' + (item.deskripsi || '') + ' kustom custom').toLowerCase());
+      card.setAttribute('data-keywords', (item.judul + ' ' + item.kategori + ' ' + (item.deskripsi || '') + ' kustom custom').toLowerCase());
 
       const media = document.createElement('div');
       media.className = 'card-media checker';
@@ -870,7 +357,10 @@
       img.src = item.dataUrl;
       img.alt = item.judul;
       img.loading = 'lazy';
-      media.appendChild(img);
+      const badge = document.createElement('span');
+      badge.className = 'custom-badge';
+      badge.textContent = 'Custom';
+      media.append(img, badge);
 
       const body = document.createElement('div');
       body.className = 'card-body';
@@ -878,7 +368,7 @@
       const tag = document.createElement('span');
       tag.className = 'card-tag';
       const dateStr = formatShortDate(item.tanggalDibuat);
-      tag.textContent = dateStr ? 'KUSTOM · ' + dateStr.toUpperCase() : 'KUSTOM · PNG';
+      tag.textContent = [item.kategori, dateStr].filter(Boolean).join(' · ');
 
       const title = document.createElement('h3');
       title.className = 'card-title';
@@ -915,7 +405,7 @@
         if (!window.confirm('Hapus twibbon "' + item.judul + '" dari perangkat ini?')) return;
         delBtn.disabled = true;
         try {
-          await window.TwibbonStore.deleteTwibbon(item.id);
+          await window.CustomTwibbonDB.deleteTwibbon(item.id);
           card.remove();
           filterCards();
         } catch (err) {
@@ -940,9 +430,9 @@
     }
 
     async function loadCustomTwibbons() {
-      if (!window.TwibbonStore) return;
+      if (!window.CustomTwibbonDB) return;
       try {
-        const items = await window.TwibbonStore.getAllTwibbons();
+        const items = await window.CustomTwibbonDB.getAllTwibbons();
         items.forEach(item => {
           const card = buildCustomCard(item);
           twibbonGrid.insertBefore(card, noResults);
@@ -971,5 +461,4 @@
   </script>
 </body>
 </html>
-
 
